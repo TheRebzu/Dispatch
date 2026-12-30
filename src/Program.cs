@@ -21,6 +21,7 @@ partial class Radio
         tray.ContextMenuStrip.Items.Add("Mes phrases avec l’IA", null, (s, e) => AskAi());
         tray.ContextMenuStrip.Items.Add("Réglages", null, (s, e) => ShowSettings());
         tray.ContextMenuStrip.Items.Add("Guide", null, (s, e) => OpenText(Local("Guide.txt")));
+        tray.ContextMenuStrip.Items.Add("Debug", null, (s, e) => ShowDebug());
         tray.ContextMenuStrip.Items.Add("Quitter", null, (s, e) =>
         {
             exit = true;

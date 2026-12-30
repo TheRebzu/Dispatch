@@ -494,6 +494,11 @@ partial class Radio
             }
             f.AskAi(true);
             f.ShowAddons(true);
+            f.ShowDebug(true);
+            for(int i=0;i<250;i++)f.Event("essai "+i);
+            string state=HideUser(f.DebugState()), home=Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            if(f.events.Count!=200 || !f.events[0].EndsWith("essai 249") || f.debug!=null || !state.Contains("gta_sa.exe n’est pas lancé")
+                || state.IndexOf(home,StringComparison.OrdinalIgnoreCase)>=0 || HideUser(home.ToUpperInvariant()+@"\x")!=@"%USERPROFILE%\x" || HideUser(home+".b")!=home+".b")throw new Exception("Debug : "+state);
             for(int i=0;i<3;i++)f.ShowSettings(i,true);
             Console.WriteLine("OK fiche personnelle, casse, validation, annulation et redémarrage");
             f.LoadIdentity();

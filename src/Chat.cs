@@ -174,7 +174,11 @@ partial class Radio
         if(h!=IntPtr.Zero && steps.Length>0)
         {
             GuardInput(h,true);
-            if(!Allowed(inputMode,action,action==1))return;
+            if(!Allowed(inputMode,action,action==1))
+            {
+                Event("Envoi refusé : "+ModeName(inputMode));
+                return;
+            }
         }
         int pause = opt.delay;
         if (steps.Length == 0 || h == IntPtr.Zero)
@@ -192,11 +196,13 @@ partial class Radio
         var clock = Stopwatch.StartNew();
         int phase = 0, part = 0;
         bool between = false;
+        string cause="";
         Action<bool> end = ok =>
         {
             wait.Stop();
             wait.Dispose();
             busy = false;
+            Event(ok ? "Envoi terminé, "+Plural(parts.Length,"message") : "Envoi interrompu au message "+(part+1)+"/"+parts.Length+", étape "+(between?"attente":steps[phase].ToString())+", "+clock.ElapsedMilliseconds+" ms : "+cause);
             if (ok)
             {
                 if(parts==pending)pending=null;
@@ -216,12 +222,13 @@ partial class Radio
             SavePlace();
             // Balloons stay hidden behind a full-screen game.
             System.Media.SystemSounds.Exclamation.Play();
-            tray.ShowBalloonTip(2000, "Dispatch", message, ToolTipIcon.Info);
+            Tip(2000,message);
         };
         wait.Tick += (s, e) =>
         {
             if ((Held(27) && (trigger != 27 || phase != 0)) || !TargetOK(h, seq) || TimedOut(part,phase,clock.ElapsedMilliseconds))
             {
+                cause=Held(27)?"Échap":h!=GetForegroundWindow()?"autre fenêtre au premier plan":!IsGame(h)?"SA-MP non reconnu":GetClipboardSequenceNumber()!=seq?"presse-papiers modifié par un autre programme":HeldMods() || trigger>0 && Held(trigger)?"touche restée enfoncée":"délai dépassé";
                 end(false);
                 return;
             }
@@ -229,6 +236,7 @@ partial class Radio
             GuardInput(h,true);
             if(!ExpectedChat(inputMode,steps[phase],between))
             {
+                cause="état inattendu, "+ModeName(inputMode);
                 end(false);
                 return;
             }
@@ -242,7 +250,7 @@ partial class Radio
                     Clipboard.SetDataObject(parts[part],true,5,30);
                     seq=GetClipboardSequenceNumber();
                 }
-                catch { end(false); return; }
+                catch { cause="presse-papiers occupé"; end(false); return; }
                 between=false;
                 clock.Restart();
                 return;
@@ -258,6 +266,7 @@ partial class Radio
             if(owns && InputBoxOpen()==false && clock.ElapsedMilliseconds<Math.Max(350,pause))return;
             if (Held(27) || !SendStep(h, seq, steps[phase],owns,finish))
             {
+                cause="touches non envoyées : touche enfoncée, dialogue, ou chat "+(steps[phase]==Step.Open?"déjà ouvert":"fermé");
                 end(false);
                 return;
             }

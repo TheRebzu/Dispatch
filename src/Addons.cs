@@ -45,6 +45,7 @@ partial class Radio
     {
         if(!useCorrector)return "Désactivé dans les réglages.";
         if(!HasCorrector(Local("Correcteur")))return "Absent : ce dossier est incomplet. Extrais le ZIP complet.";
+        if(corrector!=null && corrector.HasExited && correctorReady)return "Arrêté. Il redémarre au prochain Ctrl + Espace.";
         if(corrector==null || corrector.HasExited)return "Arrêté : Python est introuvable ou bloqué. Détails dans Correcteur\\Journal.txt.";
         return correctorReady?"Prêt.":"Démarrage en cours.";
     }

@@ -26,3 +26,9 @@ body:
       label: Étapes, résultat obtenu et résultat attendu
     validations:
       required: true
+  - type: textarea
+    id: debug
+    attributes:
+      label: Rapport de debug
+      description: Clic droit sur l'icône de Dispatch, Debug, Copier le rapport. À relire avant l'envoi.
+      render: text

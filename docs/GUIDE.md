@@ -20,6 +20,7 @@ programme (clic droit sur l'icône, **Guide**).
 - [Réglages](#réglages)
 - [Données, mise à jour, désinstallation](#données-mise-à-jour-désinstallation)
 - [Dépannage](#dépannage)
+- [Debug](#debug)
 
 ## Premier lancement
 
@@ -33,7 +34,7 @@ Au départ, Dispatch ouvre le chat avec `F6` et colle la phrase sans l'envoyer. 
 
 Sans MoonLoader, le menu est une fenêtre Windows : jouer en mode fenêtré.
 
-Clic droit sur l'icône : **Ouvrir Dispatch**, **Mes phrases avec l'IA**, **Réglages**, **Guide**, **Quitter**.
+Clic droit sur l'icône : **Ouvrir Dispatch**, **Mes phrases avec l'IA**, **Réglages**, **Guide**, **Debug**, **Quitter**.
 
 ## Menu en jeu
 
@@ -347,14 +348,28 @@ Tout est dans `%APPDATA%\Dispatch`, en clair. Ne pas partager ce dossier : pour 
 
 | Problème | À vérifier |
 | --- | --- |
-| `Alt + L` ne fait rien | Dispatch est lancé, SA-MP est au premier plan, le chat et les dialogues sont fermés |
+| `Alt + L` ne fait rien | Mod de mode fenêtré : la version 1.0.0 ne reconnaît pas le jeu si le mod change le titre de la fenêtre, prendre une version plus récente. Sinon, Dispatch est lancé, SA-MP est au premier plan, le chat et les dialogues sont fermés |
 | Le menu ne s'affiche pas en plein écran | Passer en mode fenêtré, ou installer MoonLoader |
 | Le chat ne s'ouvre pas, ou une lettre s'écrit | **Ouvrir le chat** doit être la bonne touche, `T` ou `F6` |
 | « Raccourci indisponible » | Un autre programme utilise cette touche |
-| « Envoi interrompu » | Relâcher les touches après le raccourci. Au besoin, augmenter **Entre les étapes** |
+| « Envoi interrompu » | Relâcher les touches après le raccourci. Au besoin, augmenter **Entre les étapes**. La cause est dans [Debug](#debug) |
 | Le pavé numérique ne répond pas | Activer `Verr. num.` |
 | « Quartier inconnu » | MoonLoader et le script sont nécessaires |
 | Aucune réponse radio ou 911 | L'appel est trop ancien, ou le serveur écrit autrement : voir [l'adaptation](../CONTRIBUTING.md#adapter-à-un-autre-serveur) |
 | Le correcteur ne répond pas | **Réglages** > **État et MoonLoader** affiche son état |
 | Une touche s'active pendant la connexion | Hors client 0.3.DL-R1, les dialogues ne sont détectés qu'avec MoonLoader et SAMPFUNCS |
 | « Phrases.txt » invalide | Corriger la ligne indiquée : **Réglages** > **Mes données** > **Modifier les phrases** |
+
+## Debug
+
+Clic droit sur l'icône > **Debug**. La fenêtre reste au-dessus des autres et se met à jour chaque seconde.
+
+- **État** : version, GTA, client SA-MP, script MoonLoader et ses signaux, raccourcis actifs, réglages, chat, correcteur.
+- **Événements** : les 200 derniers depuis le lancement, dont les raccourcis ignorés, les messages affichés et la cause de
+  chaque envoi interrompu.
+
+GTA et son script se mettent en pause en arrière-plan. Dispatch garde donc le dernier relevé fait avec le jeu au premier plan :
+ouvrir **Debug** avant de reproduire le problème, puis revenir sur la fenêtre.
+
+**Copier le rapport** copie le tout pour le joindre à une issue. Les phrases, le nom du personnage et le chat n'y sont
+pas. Le relire quand même : un chemin de dossier peut contenir un nom.

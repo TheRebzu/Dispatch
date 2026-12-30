@@ -114,12 +114,14 @@ partial class Radio
         return "";
     }
 
+    static string ChatLog { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @"GTA San Andreas User Files\SAMP\chatlog.txt"); } }
+
     static string ChatTail(int size=24576,bool old=false)
     {
         if(Environment.GetCommandLineArgs().Contains("--test"))return "";
         try
         {
-            string p = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @"GTA San Andreas User Files\SAMP\chatlog.txt");
+            string p = ChatLog;
             if (!File.Exists(p) || !old && (DateTime.Now - File.GetLastWriteTime(p)).TotalMinutes > 3)
                 return "";
             using (var stream = new FileStream(p, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))

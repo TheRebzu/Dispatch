@@ -220,7 +220,7 @@ partial class Radio
             if(now-missingSince>4000 && !warnedMissing)
             {
                 warnedMissing=true;
-                tray.ShowBalloonTip(3000,"Dispatch","Données MoonLoader absentes. Mode auto en pause. Vérifie Dispatch.lua et relance GTA.",ToolTipIcon.Info);
+                Tip(3000,"Données MoonLoader absentes. Mode auto en pause. Vérifie Dispatch.lua et relance GTA.");
             }
             return;
         }

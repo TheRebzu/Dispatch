@@ -144,6 +144,8 @@ partial class Radio
     {
         GuardInput(h,true);
         int action=entry==null ? 0 : entry.action<0 ? opt.mode : entry.action;
-        return Allowed(inputMode,action,entry!=null && (Masks[entry.mod]&3)!=0);
+        bool allowed=Allowed(inputMode,action,entry!=null && (Masks[entry.mod]&3)!=0);
+        if(!allowed)Event("Raccourci ignoré : "+ModeName(inputMode));
+        return allowed;
     }
 }

@@ -318,7 +318,7 @@ partial class Radio
             if(!RegisterHotKey(IntPtr.Zero,QuickBase+i,i==7?0x4001u:0x4000u,(uint)quickKeys[i]))
             {
                 CloseQuick();
-                tray.ShowBalloonTip(2000,"Dispatch","Une touche du menu est prise par un autre programme. Ctrl + Maj + L ouvre l’éditeur.",ToolTipIcon.Info);
+                Tip(2000,"Une touche du menu est prise par un autre programme. Ctrl + Maj + L ouvre l’éditeur.");
                 return;
             }
         if(ReadBridge(h,@"Dispatch\ready",Ready)=="yes")

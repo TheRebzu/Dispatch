@@ -44,8 +44,7 @@ partial class Radio
             string custom=Path.Combine(folder,"Python.txt");
             string bundled=Path.Combine(folder,@"python\python.exe");
             string python=File.Exists(custom)?File.ReadAllText(custom).Trim():File.Exists(bundled)?bundled:"python";
-            string log=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),@"GTA San Andreas User Files\SAMP\chatlog.txt");
-            corrector=new Process{StartInfo=new ProcessStartInfo(python,"-I \""+Path.Combine(folder,"correcteur.py")+"\" \""+log+"\" \""+Local("Mots.txt")+"\"")
+            corrector=new Process{StartInfo=new ProcessStartInfo(python,"-I \""+Path.Combine(folder,"correcteur.py")+"\" \""+ChatLog+"\" \""+Local("Mots.txt")+"\"")
                 {UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,StandardOutputEncoding=Encoding.UTF8}};
             corrector.OutputDataReceived+=(s,e)=>{
                 if(e.Data==null)return;
@@ -125,7 +124,7 @@ partial class Radio
         {
             StartCorrector(Local("Correcteur"));
             System.Media.SystemSounds.Exclamation.Play();
-            tray.ShowBalloonTip(1800,"Dispatch","Le correcteur démarre. Réessaie dans quelques secondes.",ToolTipIcon.Info);
+            Tip(1800,"Le correcteur démarre. Réessaie dans quelques secondes.");
             return;
         }
         busy=true;
@@ -147,7 +146,7 @@ partial class Radio
             busy=false;
             if(problem=="")return;
             System.Media.SystemSounds.Exclamation.Play();
-            tray.ShowBalloonTip(1800,"Dispatch",problem,ToolTipIcon.Info);
+            Tip(1800,problem);
         };
         wait.Tick+=(s,e)=>{
             try

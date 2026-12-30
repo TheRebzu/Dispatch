@@ -80,6 +80,21 @@ partial class Radio
     IntPtr game;
     bool active, exit;
     List<int> bound = new List<int>();
+    static uint clientPid;
+    static bool clientFound;
+    static readonly Stopwatch clientClock = Stopwatch.StartNew();
+    // Windowed mode mods rewrite the title. Asked every 15 ms, so the modules are listed once a second at most.
+    static bool HasClient(uint id)
+    {
+        if (id == clientPid && (clientFound || clientClock.ElapsedMilliseconds < 1000))
+            return clientFound;
+        ModuleEntry module;
+        clientPid = id;
+        clientFound = FindClient(id, out module);
+        clientClock.Restart();
+        return clientFound;
+    }
+
     static bool IsGame(IntPtr h)
     {
         try
@@ -87,7 +102,7 @@ partial class Radio
             uint id;
             GetWindowThreadProcessId(h, out id);
             using (var p = Process.GetProcessById((int)id))
-                return p.ProcessName.Equals("gta_sa", StringComparison.OrdinalIgnoreCase) && p.MainWindowTitle.IndexOf("SA:MP", StringComparison.OrdinalIgnoreCase) >= 0;
+                return p.ProcessName.Equals("gta_sa", StringComparison.OrdinalIgnoreCase) && (p.MainWindowTitle.IndexOf("SA:MP", StringComparison.OrdinalIgnoreCase) >= 0 || HasClient(id));
         }
         catch
         {
@@ -118,7 +133,7 @@ partial class Radio
             if (RegisterHotKey(IntPtr.Zero, bound.Count + 100, 0x4000u | (a == null ? (i == -1 ? 6u : 1u) : Masks[a.mod]), (uint)(a == null ? 76 : VK(a.key))))
                 bound.Add(i);
             else
-                tray.ShowBalloonTip(2000, "Dispatch", "Raccourci indisponible : " + (i == -1 ? "Ctrl + Maj + L" : (a == null ? "Alt + L" : a.Label)), ToolTipIcon.Warning);
+                Tip(2000,"Raccourci indisponible : " + (i == -1 ? "Ctrl + Maj + L" : (a == null ? "Alt + L" : a.Label)),ToolTipIcon.Warning);
         }
         sceneShortcuts=0;
         if(boundMode!=InputMode.Play)
@@ -137,6 +152,7 @@ partial class Radio
     static System.Threading.EventWaitHandle open;
     void Status(string text)
     {
+        Event(text);
         try
         {
             File.WriteAllText(Local("Etat.txt"), DateTime.Now.ToString("s") + " " + text);
@@ -201,7 +217,7 @@ partial class Radio
             {
                 if(inputMode==InputMode.Chat)
                 {
-                    tray.ShowBalloonTip(1600,"Dispatch","Ferme le chat pour remplir la fiche.",ToolTipIcon.Info);
+                    Tip(1600,"Ferme le chat pour remplir la fiche.");
                     return;
                 }
                 StartQuick(h,0,row.id);
@@ -213,7 +229,7 @@ partial class Radio
             }
         }
         else
-            tray.ShowBalloonTip(1500, "Dispatch", "Aucune phrase sur cette touche.", ToolTipIcon.Info);
+            Tip(1500,"Aucune phrase sur cette touche.");
     }
 
     void TickMenu()
@@ -366,7 +382,7 @@ partial class Radio
                 if(!Visible)GuardInput(target,true);
                 if(!Allowed(inputMode,action,action==1))
                 {
-                    tray.ShowBalloonTip(1400,"Dispatch",action==1?"Ouvre le chat avant le collage.":"Chat ou dialogue ouvert. Rien n’a été envoyé.",ToolTipIcon.Info);
+                    Tip(1400,action==1?"Ouvre le chat avant le collage.":"Chat ou dialogue ouvert. Rien n’a été envoyé.");
                     return;
                 }
             }
@@ -374,7 +390,7 @@ partial class Radio
             if (cycle != null && cycle.alternate == "") cycle = null;
             if (autoWeapon && missingSince<0 && cycle != null && IsEquipment(cycle) && target != IntPtr.Zero)
             {
-                tray.ShowBalloonTip(1800,"Dispatch","Cette touche est en pause : les annonces d’armes automatiques sont actives.",ToolTipIcon.Info);
+                Tip(1800,"Cette touche est en pause : les annonces d’armes automatiques sont actives.");
                 return;
             }
             string from = Visible ? "Éditeur" : usedFrom;
