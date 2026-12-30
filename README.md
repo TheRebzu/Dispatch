@@ -29,7 +29,7 @@ L'exécutable n'est pas signé : Windows peut afficher un avertissement au premi
 | `Ctrl + Espace` | Corriger la ligne en cours, chat ouvert |
 | `Ctrl + Maj + L` | Ouvrir l'éditeur |
 
-Les autres touches sont dans le [guide](assets/Guide.txt).
+Toutes les fonctions sont expliquées dans le [guide d'utilisation](docs/GUIDE.md).
 
 ## Ajouter des phrases
 
