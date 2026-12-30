@@ -1,0 +1,28 @@
+name: Signaler un problème
+description: Un raccourci, une phrase ou un affichage ne fonctionne pas comme prévu.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Retire les noms de joueurs, les plaques et les messages privés avant d'envoyer.
+        Ne joins ni ton dossier %APPDATA%\Dispatch ni ton chatlog.txt complet.
+  - type: input
+    id: version
+    attributes:
+      label: Version de Dispatch
+      description: Clic droit sur Dispatch.exe, Propriétés, Détails.
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client SA-MP et version de Windows
+      placeholder: 0.3.DL-R1, Windows 11, avec ou sans MoonLoader
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes, résultat obtenu et résultat attendu
+    validations:
+      required: true

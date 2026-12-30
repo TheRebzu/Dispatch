@@ -1,0 +1,10 @@
+﻿3|160|T|1000
+1|0|1|/r [unité], position actuelle : [zone].|-1|p00
+1|0|2|/r [unité] disponible pour appel.|-1|v02
+1|0|3|/r [unité], il me faut du renfort à [zone].|-1|p06
+1|0|4|/m LSPD ! Rangez-vous sur le bas-côté et coupez le moteur.|-1|1
+1|0|5|Bonjour, police de Los Santos. Permis et papiers du véhicule, s'il vous plaît.|-1|4
+1|0|6|C'est bon pour moi. Vous pouvez y aller, bonne route !|-1|6
+1|0|7|/m LSPD ! Arrêtez-vous, les mains en l'air !|-1|7
+1|0|8|/me sort ses menottes et tente de les passer aux poignets de la personne.|-1|x35||/me déverrouille les menottes et tente de les retirer avec précaution.
+1|0|9|Vous avez le droit de garder le silence. Tout ce que vous direz pourra être retenu contre vous devant un tribunal. Vous avez le droit de consulter un avocat avant toute question et de l'avoir à vos côtés pendant l'interrogatoire. Si vous n'avez pas les moyens de payer un avocat, un avocat pourra vous être commis d'office avant l'interrogatoire. Si vous acceptez de répondre, vous pouvez arrêter à tout moment et demander à parler à un avocat. Vous avez compris vos droits ? Vous voulez que je reprenne un point ?|-1|l01

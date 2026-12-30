@@ -1,0 +1,12 @@
+# Un mot par ligne : il ne sera jamais corrigé.
+# faute = correction : le remplacement est toujours appliqué.
+pompe
+tips
+bleu bites
+sergeant = sergent
+sergeants = sergents
+hiarchie = hiérarchie
+loie = loi
+t'e = t'es
+ta vu = t'as vu
+qu'elles sont les = quelles sont les

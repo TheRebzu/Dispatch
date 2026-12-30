@@ -1,0 +1,149 @@
+﻿GUIDE DE DISPATCH
+
+Alt + L               Menu en jeu
+Ctrl + Maj + L        Éditeur
+Ctrl + Espace         Corriger la ligne, chat ouvert
+Clic droit sur l’icône près de l’horloge : tout le reste.
+
+
+1. LE MENU EN JEU
+
+Gauche, droite        Changer de rubrique
+Haut, bas             Changer de phrase
+1 à 6                 Choisir une ligne
+Pg préc., Pg suiv.    Changer d’étape
+Entrée                Écrire la phrase dans le chat
+Échap ou Alt + L      Fermer
+
+C   Radio : répondre au dernier appel     N   Notes
+R   Rapport                               X   Suggestions ou raccourcis
+I   Fiche de la phrase                    J   Nouvelle scène
+M   Équipement                            H   Conseils
+P   Mon profil                            K   Réglages
+7   Braquage     8   Négociation     9   Renfort
+
+La rubrique Récentes garde tes derniers messages, prêts à repartir. Relis-les : le lieu ou la plaque ont pu changer.
+
+Le menu se rouvre là où tu l’as laissé, même après avoir relancé Dispatch.
+L’éditeur retrouve aussi ta page et ton brouillon. J et Fin de vacation repartent de zéro. Si un nouvel appel radio ou 911 est arrivé entre-temps,
+le menu le signale et C y répond.
+
+
+2. LES FICHES
+
+Quand il manque une info dans une phrase, une fiche s’ouvre.
+Haut et bas changent de champ. Gauche et droite proposent une valeur. Tu peux aussi écrire ou coller.
+Entrée valide la fiche, puis Entrée écrit la phrase dans le chat. Suppr vide un champ, Ctrl + U change les majuscules.
+
+Les valeurs restent 10 minutes. Appuie sur J entre deux interventions pour ne pas reprendre une ancienne plaque.
+Ce qui vient du chat est une proposition : relis avant d’envoyer.
+
+
+3. TES PHRASES
+
+Avec une IA
+  Clic droit sur l’icône, Mes phrases avec l’IA. Copie la demande, colle-la dans ton IA, copie sa réponse,
+  puis Lire la réponse et Ajouter à Dispatch. Elles arrivent dans la rubrique Mes phrases.
+  Remplis d’abord ton nom dans Mon profil : Dispatch pourra joindre tes propres messages en jeu.
+  Elle contient aussi les phrases que tu utilises le plus. Tes messages peuvent citer d’autres joueurs : relis avant de copier.
+
+À la main
+  Éditeur, Modifier les phrases. Une ligne par phrase, à ajouter à la fin du fichier :
+  touche | catégorie | code et mots-clés | phrase
+  -|Route|z01 retour|/r [unité] reprend la patrouille sur [secteur].
+  Le code est une lettre et deux chiffres. Garde-le pour ne pas perdre tes favoris.
+
+Entre crochets : ce que Dispatch remplit ou te demande.
+  [unité] [zone] [lieu] [plaque] [véhicule] [direction] [nombre] [motif] [nom] [grade] [matricule] [collègue]
+  [NOM] et [GRADE] s’écrivent en majuscules.
+
+
+4. LES RACCOURCIS
+
+Au départ, Dispatch ouvre le chat et colle la phrase : tu l’envoies toi-même. Pour qu’il l’envoie aussi :
+K, Raccourcis, Modifier, puis Charger, Global.dispatch, Enregistrer.
+
+Profil Global         Alt + chiffre du haut         Alt + pavé numérique
+1                     Position                      Contrôle routier
+2                     Disponible                    Contrôle piéton
+3                     Renfort                       Poursuite
+4                     Arrêt d’un véhicule           Interpellation
+5                     Papiers                       Accident
+6                     Fin du contrôle               Anti-gangs
+7                     Mains en l’air                Enquête
+8                     Menottes, poser et retirer    Renfort
+9                     Droits                        Patrouille
+0                                                   Répondre à la radio
+
+Le pavé ouvre une scène sans rien envoyer. Verr. num. doit être actif.
+
+Dans la fenêtre Raccourcis, + Simple ajoute un raccourci. + Double met deux phrases sur la même touche,
+l’une après l’autre : sortir puis ranger, poser puis retirer.
+
+Un texte long est coupé en messages de 128 caractères. Échap met la suite en pause.
+Alt + L puis 0 envoie le reste, pendant 10 minutes. Règle l’intervalle selon ton serveur.
+
+
+5. MON PROFIL ET LA VACATION
+
+P en jeu, F9 dans l’éditeur. Nom, grade, matricule et poste restent.
+L’indicatif, le collègue et le numéro de toit s’effacent avec Fin de vacation.
+Lincoln : seul. Adam : à deux. George : anti-gangs. Quand le serveur annonce ton unité, l’indicatif suit.
+
+
+6. NOTES, RAPPORT, RADIO
+
+N garde la personne, la plaque, le lieu, le motif. La plaque et le véhicule remplissent les phrases 2 heures.
+R prépare le rapport, le copie et l’enregistre dans Rapports. Relis-le.
+J et Fin de vacation enregistrent un rapport des notes en cours avant de les effacer.
+C répond au dernier message radio de moins de 3 minutes ou au dernier 911 de moins de 10 minutes.
+
+
+7. CORRECTEUR
+
+Il est inclus. Chat ouvert, Ctrl + Espace corrige la ligne. Un second appui remet ton texte.
+Les commandes comme /pm ou /q, les mots en majuscules et les noms vus dans le chat ne changent pas.
+Pour protéger un mot : Réglages, Mots à ne pas corriger.
+S’il ne marche pas : Réglages, État et MoonLoader. Son état y est affiché.
+
+
+8. MOONLOADER
+
+Un programme gratuit, fait par d’autres, qui ajoute des scripts à GTA San Andreas. Dispatch marche sans.
+Il apporte le menu en plein écran, ton quartier, le véhicule que tu vises et les annonces d’armes.
+
+  1. Installe MoonLoader dans le dossier de GTA. Vérifie que ton serveur l’autorise.
+  2. Réglages, État et MoonLoader, Installer le script. Choisis gta_sa.exe.
+  3. Relance GTA.
+
+Pour le véhicule : vise-le une seconde, puis Alt + L. La couleur est approximative.
+
+Annonces d’armes : dans Réglages. Un /me part quand tu gardes une arme en main quelques secondes,
+et quand tu la ranges. C’est désactivé au départ.
+
+
+9. PENDANT QUE TU ÉCRIS
+
+Chat ouvert, Dispatch libère ses touches. Seuls le correcteur et les raccourcis « Chat ouvert » marchent.
+Avec le client 0.3.DL-R1, il s’arrête aussi quand un dialogue est ouvert, comme la connexion.
+Avec un autre client, il faut MoonLoader et SAMPFUNCS. Sinon, n’utilise aucun raccourci pendant la connexion.
+
+
+10. TES DONNÉES ET TA MÉMOIRE
+
+Tout est dans %APPDATA%\Dispatch, à part du programme : profil, réglages, raccourcis, phrases, rapports, sauvegardes.
+Tu peux mettre Dispatch à jour, le déplacer ou le supprimer, ce dossier reste.
+Il est en clair, sur ton PC. Dispatch ne se connecte pas à Internet. Pour passer Dispatch à quelqu’un, donne le ZIP.
+
+Réglages, Mémoire : les phrases que tu utilises, d’où tu les lances, et ce qui se passait à la radio.
+Dispatch s’en sert pour proposer la suite, pour Récentes et pour la demande à l’IA. Tu peux la couper ou l’effacer.
+
+Mise à jour : quitte Dispatch, extrais le nouveau ZIP par-dessus ou ailleurs. Une sauvegarde est faite au premier lancement.
+Les phrases fournies que tu n’as pas modifiées suivent la nouvelle version. Les tiennes ne changent pas.
+
+Ancienne version avec un dossier Donnees : extrais par-dessus, tes données sont copiées au lancement.
+Si tu as extrait ailleurs : Réglages, Mes données, Choisir le dossier. Même bouton pour reprendre une sauvegarde.
+
+Désinstaller : quitte Dispatch et GTA, puis lance Desinstaller.cmd, dans le dossier de Dispatch.
+Il supprime le programme et le script MoonLoader installé depuis Dispatch, et te demande s’il doit effacer tes données.
+Il ne touche pas aux fichiers qu’il ne connaît pas et t’en donne la liste.

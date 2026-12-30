@@ -1,0 +1,68 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compiler et tester
+        shell: powershell
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME -replace '^v' } else { '0.0.0' }
+          .\build.ps1 -Test -Version $version
+          Move-Item out\*\Dispatch-Windows-x64.zip .
+          $hash = (Get-FileHash Dispatch-Windows-x64.zip -Algorithm SHA256).Hash.ToLower()
+          Set-Content SHA256SUMS.txt "$hash  Dispatch-Windows-x64.zip`n" -NoNewline -Encoding ascii
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Dispatch
+          path: |
+            Dispatch-Windows-x64.zip
+            SHA256SUMS.txt
+          if-no-files-found: error
+
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y luajit
+      - run: luajit tests/Dispatch.lua
+      - run: python3 -m py_compile assets/Correcteur/correcteur.py tests/correcteur_test.py
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [windows, scripts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Dispatch
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        if: ${{ !github.event.repository.private }}
+        with:
+          subject-path: Dispatch-Windows-x64.zip
+      - name: Publier la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" Dispatch-Windows-x64.zip SHA256SUMS.txt --verify-tag --generate-notes

@@ -1,0 +1,313 @@
+﻿# Une phrase par ligne. Format : touche | catégorie | mots-clés | phrase
+# 1 à 9 pour Alt + chiffre (rangée du haut), - pour la recherche seule.
+# Enregistre puis ouvre Alt + L. Les changements sont relus automatiquement.
+1|Route|stop bas cote sommation|/m LSPD ! Rangez-vous sur le bas-côté et coupez le moteur.
+2|Route|moteur mains volant|/m Coupez le moteur, les mains sur le volant.
+3|Route|bord voiture|/m Restez dans le véhicule, j'arrive.
+4|Contrôle|papiers permis|Bonjour, police de Los Santos. Permis et papiers du véhicule, s'il vous plaît.
+5|Contrôle|attente verification|Merci. Restez à bord, je vérifie tout ça.
+6|Contrôle|fin repartir|C'est bon pour moi. Vous pouvez y aller, bonne route !
+7|Intervention|halte mains|/m LSPD ! Arrêtez-vous, les mains en l'air !
+8|Périmètre|reculer zone|/m Reculez, s'il vous plaît. Laissez passer.
+9|Secours|blesse aide|Les secours arrivent. Je reste avec vous. Vous m'entendez ?
+-|Route|x13 ralentir|/m LSPD ! Ralentissez et prenez la prochaine sortie.
+-|Route|x14 warning detresse|/m Allumez vos feux de détresse et attendez.
+-|Route|x15 passager|/m Les passagers, restez assis, les mains visibles.
+-|Route|x16 sortir|/m Conducteur, sortez doucement, les mains visibles.
+-|Route|x17 poursuite refus|/m LSPD ! Arrêtez le véhicule, maintenant !
+-|Route|x18 liberer voie|/m Dégagez la voie, laissez passer les secours !
+-|Contrôle|x19 bonjour identite|Bonjour, police de Los Santos. Vous avez une pièce d'identité ?
+-|Contrôle|x20 motif|Vous savez pourquoi je vous arrête ?
+-|Contrôle|x21 assurance|Vous avez l'assurance du véhicule ?
+-|Contrôle|x22 rendre papiers|Je vous rends vos documents. Avez-vous des questions avant de repartir ?
+-|Intervention|x23 dos|Tournez-vous lentement, dos à moi, en gardant les mains visibles.
+-|Intervention|x24 objet|Posez ça par terre, doucement, et reculez.
+-|Intervention|x25 interpeller|Vous êtes en état d'arrestation. Je vous explique pourquoi.
+-|Périmètre|x26 detour barrage|/m Route fermée. Suivez la déviation.
+-|Périmètre|x27 temoin|Vous avez vu ce qui s'est passé ? Je peux prendre votre témoignage ?
+-|Enquête|x28 description|Il ressemblait à quoi ? Il est parti par où ?
+-|Enquête|x29 plaque|Vous vous souvenez de la couleur du véhicule ? D'un bout de la plaque ?
+-|Secours|x30 accident|Quelqu'un est blessé ? Vous étiez combien dans le véhicule ?
+-|Secours|x31 douleur|Vous avez mal où ?
+-|Actions|x32 me badge|/me montre son insigne.
+-|Actions|x33 me radio|/me prend la radio à son épaule et parle dedans.
+-|Actions|x34 me carnet|/me sort un carnet et prend des notes.
+-|Actions|x35 me menottes|/me sort ses menottes et tente de les passer aux poignets de la personne.
+-|Actions|x36 me documents|/me rend les papiers au conducteur par la fenêtre.
+# Appels en clair. Remplacer les champs entre crochets avant de transmettre.
+-|Radio · Service|r01 debut prise vacation patrouille|/r Supervision, [unité] en service sur [zone].
+-|Radio · Service|r02 dispo libre|/r [unité] disponible pour appel sur [zone].
+-|Radio · Service|r03 reçu compris|/r Bien reçu, on prend l'appel.
+-|Radio · Service|r04 depart eta delai|/r [unité] en route pour [lieu], j'y suis dans [délai].
+-|Radio · Service|r05 arrive sur place|/r [unité] sur place à [zone]. Je vous rappelle dès que j'en sais plus.
+-|Radio · Service|r06 repete incompris|/r Supervision, ça a coupé. Vous pouvez répéter l'adresse ?
+-|Radio · Service|r07 indispo rapport|/r [unité] au poste pour un rapport, indisponible.
+-|Radio · Service|r08 fin vacation|/r Supervision, [unité] rentre au poste, fin de service.
+-|Radio · Service|r09 releve|/r Quelqu'un peut nous relever à [zone] ? On a un transport à faire.
+-|Radio · Service|r10 superviseur chef|/r Il me faudrait un superviseur à [zone], pour [motif].
+-|Radio · Route|r11 traffic stop vehicule plaque|/r [unité] en contrôle routier à [zone]. [véhicule], plaque [plaque], [nombre] à bord.
+-|Radio · Route|r12 controle verification|/r Supervision, je peux avoir une vérification sur la plaque [plaque] ? Véhicule volé ou pas ?
+-|Radio · Route|r13 fin controle|/r Contrôle terminé, le conducteur est reparti. [unité] disponible.
+-|Radio · Route|r14 accident collision|/r Accident à [zone], [nombre] véhicules. Circulation [état]. Je regarde s'il y a des blessés.
+-|Radio · Route|r15 depannage|/r Il me faut une dépanneuse à [zone] pour [véhicule], ça bloque la route.
+-|Radio · Route|r16 deviation fermeture|/r [voie] fermée entre [repère A] et [repère B]. Passez par ailleurs.
+-|Radio · Poursuite|r17 refus fuite depart|/r [unité], refus d'arrêt à [zone]. [véhicule], direction [direction]. Il me faut du renfort.
+-|Radio · Poursuite|r18 position maj direction|/r Toujours sur [voie], direction [direction]. On vient de passer [repère], trafic [état].
+-|Radio · Poursuite|r19 pied fuite|/r Le conducteur descend à [lieu]. Il part à pied vers [direction], [description].
+-|Radio · Poursuite|r20 perdu visuel|/r Perdu de vue à [lieu]. Dernière direction, [direction].
+-|Radio · Poursuite|r21 abandon danger|/r [unité], j'arrête la poursuite, trop dangereux pour les gens. Dernier visuel à [lieu].
+-|Radio · Poursuite|r22 arret|/r Véhicule arrêté à [zone], [nombre] à bord. Je vous tiens au courant.
+-|Radio · Urgence|r23 renfort soutien|/r [unité] à [zone], il me faut une unité pour [motif]. Arrivez par [voie].
+-|Radio · Urgence|r24 urgent danger assistance|/r Urgent, [unité] à [zone], renforts tout de suite ! [danger observé].
+-|Radio · Urgence|r25 tirs coups de feu|/r J'entends des coups de feu depuis [zone]. Quelqu'un a un visuel ?
+-|Radio · Urgence|r26 agent blesse officier|/r Urgent, collègue blessé à [zone] ! Il me faut les secours et du renfort. Arrivez par [voie].
+-|Radio · Urgence|r27 ambulance medics ems|/r Il me faut les secours à [zone] pour [nombre] blessé(s). [état observé]. Arrivez par [voie].
+-|Radio · Urgence|r28 annuler soutien|/r C'est calmé ici. Ceux qui sont en route, vous pouvez repartir.
+-|Radio · Urgence|r29 perimetre|/r Périmètre en place à [zone]. Laissez [voie] libre pour les secours.
+-|Radio · Urgence|r30 canal priorite|/r Laissez la radio libre, s'il vous plaît, c'est urgent.
+-|Radio · Enquête|r31 signalement recherche|/r Un témoin me signale [description]. Vu à [lieu] vers [heure].
+-|Radio · Enquête|r32 rectificatif|/r Je corrige mon signalement : [correction]. Le reste ne change pas.
+-|Radio · Enquête|r33 temoin|/r J'ai un témoin. Je prends sa version et je vous rejoins.
+-|Radio · Enquête|r34 inspecteur bi|/r Un inspecteur peut me rappeler pour le dossier [référence] ?
+-|Radio · Transport|r35 interpellation|/r [unité] à [zone], une personne interpellée. Quelqu'un peut faire le transport ?
+-|Radio · Transport|r36 depart poste|/r [unité] quitte [zone] avec [nombre] interpellé(s), direction [poste].
+-|Radio · Transport|r37 arrivee cellules|/r [unité] arrivée à [poste], indisponible le temps de la prise en charge.
+-|Radio · Transport|r38 remise|/r Transport terminé à [poste]. [unité] reprend la patrouille.
+# Droits RP. Séquence à adapter au règlement du serveur.
+-|Droits 01|d01 miranda debut arrestation motif|Vous êtes en état d'arrestation pour [motif]. Je vais vous lire vos droits.
+-|Droits 02|d02 miranda silence|Vous avez le droit de garder le silence. Tout ce que vous direz pourra être retenu contre vous devant un tribunal.
+-|Droits 03|d03 miranda avocat|Vous avez le droit de consulter un avocat avant toute question et de l'avoir à vos côtés pendant l'interrogatoire.
+-|Droits 04|d04 miranda commis office|Si vous n'avez pas les moyens de payer un avocat, un avocat pourra vous être commis d'office avant l'interrogatoire.
+-|Droits 05|d05 miranda interrompre|Si vous acceptez de répondre, vous pouvez arrêter à tout moment et demander à parler à un avocat.
+-|Droits 06|d06 miranda comprendre|Vous avez compris vos droits ? Vous voulez que je reprenne un point ?
+-|Droits 07|d07 miranda accord|Maintenant que vous les connaissez, vous acceptez de me parler ?
+-|Droits · Suite|d08 avocat demande|Vous voulez un avocat. J'arrête mes questions et je transmets.
+-|Droits · Suite|d09 silence refus|Très bien, vous gardez le silence. Je n'ai plus de questions.
+-|Droits · Suite|d10 interprete|Vous préférez parler quelle langue ? Je peux demander un interprète.
+-|Droits · Suite|d11 avocat radio|/r Supervision, il me faut un avocat à [poste] pour une personne en garde à vue.
+-|Droits · Suite|d12 note|/me note l'heure de la lecture des droits et la réponse.
+# GEORGE : appels radio et contacts de quartier
+-|Anti-gangs · Radio|g01 george adams effectif|/r Supervision, on a combien d'unités ADAM en patrouille ? On pense sortir en GEORGE.
+-|Anti-gangs · Radio|g02 george binome|/r Un inspecteur est libre pour monter un équipage GEORGE ?
+-|Anti-gangs · Radio|g03 george service|/r Supervision, [george] en banalisée, début de patrouille sur [zone].
+-|Anti-gangs · Radio|g04 george indispo|/r Supervision, on repousse la sortie GEORGE. Dites-nous quand il y aura deux unités ADAM.
+-|Anti-gangs · Radio|g05 george passage|/r [george] entre sur [zone] par [voie].
+-|Anti-gangs · Radio|g06 george pied contact|/r [george], on parle à [nombre] personnes à [zone]. Une unité ADAM peut passer ?
+-|Anti-gangs · Radio|g07 george controle deplacer|/r [george], on déplace le contrôle de [zone] vers [destination].
+-|Anti-gangs · Radio|g08 george attroupement|/r [george] à [zone], un groupe s'approche du contrôle. Il me faut une unité ADAM.
+-|Anti-gangs · Radio|g09 george repli bulle|/r [george], on ne tient plus le périmètre à [zone]. On se replie vers [destination].
+-|Anti-gangs · Radio|g10 george stups vente|/r [george] à [zone], j'ai vu un échange entre deux personnes. Je ne sais pas encore de quoi.
+-|Anti-gangs · Radio|g11 george metro perquisition|/r [george], il me faut un responsable de la Metro pour une perquisition.
+-|Anti-gangs · Radio|g12 george fin contact|/r [george], contact terminé à [zone], rien à signaler. On reprend la patrouille.
+-|Anti-gangs · Radio|g13 george dossier|/r [george] rentre au bureau pour le dossier [référence], indisponible.
+-|Anti-gangs · Contact|g14 civil badge|Bonjour, police de Los Santos. Voici mon insigne. Vous avez une minute ?
+-|Anti-gangs · Contact|g15 quartier approche|On passe prendre des nouvelles. Ça va dans le quartier en ce moment ?
+-|Anti-gangs · Contact|g16 commerce|Vous travaillez ici le soir ? Ça a changé à la fermeture ?
+-|Anti-gangs · Contact|g17 temoin discret|On n'est pas obligés de parler ici. On se retrouve ailleurs ?
+-|Anti-gangs · Contact|g18 refus partir|D'accord, je n'insiste pas. Voilà mon numéro si vous changez d'avis.
+-|Anti-gangs · Contact|g19 desescalade|Je vous entends. Une personne à la fois, dites-moi ce qui s'est passé.
+-|Anti-gangs · Contact|g20 tags graffiti|Ce tag sur le rideau, il est là depuis quand ?
+-|Anti-gangs · Contact|g21 groupe|Quand vous dites « ils », c'est qui ? Vous les connaissez d'où ?
+-|Anti-gangs · Contact|g22 source rumeur|Ça, vous l'avez vu ou on vous l'a raconté ?
+-|Anti-gangs · Contact|g23 stups narcotiques|Vous avez vu un échange. Il y avait quoi dans leurs mains ?
+-|Anti-gangs · Contact|g24 intimidation|Il vous a dit quoi exactement ? Prenez votre temps.
+-|Anti-gangs · Contact|g25 contact suivi|Si je dois vous rappeler, c'est quel numéro ? Plutôt à quelle heure ?
+-|Anti-gangs · Terrain|g26 gilet|/me enfile son gilet marqué POLICE par-dessus ses vêtements.
+-|Anti-gangs · Terrain|g27 vehicule banalise|/me ouvre le coffre de la banalisée et vérifie le matériel.
+-|Anti-gangs · Terrain|g28 photo tag|/me prend le tag en photo et note l'adresse.
+-|Anti-gangs · Terrain|g29 rapport gang|/me rédige son rapport de patrouille.
+-|Anti-gangs · Terrain|g30 dossier lien|/me compare les dates et les lieux avec les anciens rapports.
+-|Anti-gangs · Terrain|g31 bulle foule|Police ! Reculez sur le trottoir d'en face, s'il vous plaît.
+-|Anti-gangs · Terrain|g32 route deplacer|/m LSPD ! Avancez doucement jusqu'à [repère] et garez-vous à droite.
+# Autres scènes de patrouille
+-|Audition|a01 debut heure|Nous sommes le [date], il est [heure]. Je suis [nom]. Vous pouvez vous présenter ?
+-|Audition|a02 recit libre|On reprend depuis votre arrivée. Racontez-moi, dans l'ordre.
+-|Audition|a03 position visibilite|Vous étiez où à ce moment-là ? Vous voyiez bien la scène ?
+-|Audition|a04 chronologie heure|C'était vers quelle heure ? Vous avez un appel ou un message qui peut nous aider ?
+-|Audition|a05 doute|Il y a des détails dont vous n'êtes pas sûr ?
+-|Audition|a06 cloture|Je vous relis mes notes. Arrêtez-moi si quelque chose est faux.
+-|Audition|a07 fin|Il est [heure], on s'arrête là. Vous voulez ajouter quelque chose ?
+-|Plainte|p01 accueil victime|Bonjour, installez-vous. Vous avez besoin de soins avant qu'on commence ?
+-|Plainte|p02 menace|La personne qui vous a menacé sait où vous êtes, là ?
+-|Plainte|p03 vol|C'était quelle marque, quel modèle ? Vous avez le numéro de série ?
+-|Plainte|p04 camera|Il y avait une caméra dans la rue ?
+-|Plainte|p05 reference|Voici le numéro de votre plainte : [référence]. Donnez-le si vous nous rappelez.
+-|Interpellation|i01 blessure|Avant de partir, vous êtes blessé ? Vous avez besoin de soins ?
+-|Interpellation|i02 palpation|Je vais vous palper. Vous avez quelque chose de dangereux sur vous ?
+-|Interpellation|i03 menottes|Les menottes vous font mal ?
+-|Interpellation|i04 transport|On va au poste de [lieu]. Attention à la tête en montant.
+-|Interpellation|i05 ceinture|/me ouvre la portière arrière et attache la ceinture de la personne.
+-|Interpellation|i06 inventaire|/me note les affaires de la personne sur la fiche de dépôt.
+-|Scellés|s01 photo preuve|/me prend l'objet en photo sans le déplacer.
+-|Scellés|s02 saisie sachet|/me met l'objet dans un sachet et note la date et l'heure dessus.
+-|Scellés|s03 transfert|/me remet le scellé au collègue et note l'heure sur le registre.
+-|Scellés|s04 labo stups|/me remplit une demande d'analyse pour le labo.
+-|Secours|s05 medics bilan|Vous pouvez me dire votre prénom ? Qu'est-ce qui s'est passé ?
+-|Secours|s06 secours acces|Laissez passer les ambulanciers. Si vous avez vu l'accident, attendez-moi sur le trottoir.
+# Compléments radio
+-|Radio · Service|c01 prise ecoute patrouille|/r [unité] à l'écoute, départ de [zone].
+-|Radio · Service|c02 composition equipage|/r Supervision, [unité] en patrouille avec [collègue].
+-|Radio · Service|c03 code 7 pause repas|/r [unité], demande de code 7, [durée].
+-|Radio · Service|c04 code 7 retour pause|/r [unité] de retour de pause, disponible sur [zone].
+-|Radio · Service|c05 fin service retour qg|/r [unité] rentre au poste, fin de service. Bonne patrouille à tous.
+-|Radio · Route|c06 controle court vehicule|/r [unité], contrôle d'un véhicule à [zone]. [véhicule], une personne à bord.
+-|Radio · Route|c07 controle multiple|/r [unité], contrôle à [zone]. [véhicule], [nombre] à bord. Je vous donne la plaque juste après.
+-|Radio · Route|c08 plaque verification|/r Supervision, pour le contrôle, plaque [plaque]. Vous avez quelque chose ?
+-|Radio · Appui|c09 balise gps renfort|/r [unité], j'ai besoin d'appui sur ma balise à [zone] pour [motif].
+-|Radio · Appui|c10 balise gps arrivee|/r [unité] en route sur la balise. Le point de rendez-vous est bon ?
+-|Radio · Appui|c11 balise fin retour|/r [unité], terminé à [zone]. Merci à tous, on est disponibles.
+-|Radio · Appui|c12 frequence repetition|/r Supervision, [unité] à l'écoute. Vous pouvez répéter le dernier appel et la position ?
+-|Contrôle|c13 papiers remise|Merci. Le véhicule est à vous ou on vous l'a prêté ?
+-|Contrôle|c14 arret suite|J'ai fini de vérifier. Je vous explique la suite.
+-|Anti-gangs · Contact|c15 enquete riverain suite|Vous m'avez parlé de plusieurs passages. Le premier, c'était quand ?
+-|Anti-gangs · Radio|c16 george prise ecoute|/r [george] à l'écoute, direction [secteur].
+
+-|Radio · Vacation|v01 prise ecoute debut service|/r [unité] à l'écoute.
+-|Radio · Vacation|v02 patrouille disponible libre|/r [unité] disponible pour appel.
+-|Radio · Route|v03 controle court|/r [unité] en contrôle routier à [zone].
+-|Radio · Route|v04 plaque suite|/r Pour le contrôle, plaque [plaque].
+-|Radio · Appui|v05 demande position|/r Vous êtes où exactement ? Je n'ai pas la balise.
+-|Radio · Appui|v06 soutien assistance|/r [unité], j'arrive en soutien sur le dernier appel.
+-|Radio · Service|v07 retour pause|/r [unité] de retour de pause.
+-|Radio · Service|v08 retour fin vacation|/r [unité], fin de service. Bonne soirée à tous.
+-|Radio · Position|p00 position ici quartier secteur localisation|/r [unité], position actuelle : [zone].
+-|Radio · Position|p06 ici renfort position quartier|/r [unité], il me faut du renfort à [zone].
+-|Droits · Lecture complète|l01 séquence miranda|Vous avez le droit de garder le silence. Tout ce que vous direz pourra être retenu contre vous devant un tribunal. Vous avez le droit de consulter un avocat avant toute question et de l'avoir à vos côtés pendant l'interrogatoire. Si vous n'avez pas les moyens de payer un avocat, un avocat pourra vous être commis d'office avant l'interrogatoire. Si vous acceptez de répondre, vous pouvez arrêter à tout moment et demander à parler à un avocat. Vous avez compris vos droits ? Vous voulez que je reprenne un point ?
+-|Route · Arrêt sécurisé|l02 séquence sommation|/m LSPD ! Ralentissez et arrêtez-vous sur la droite dès que vous pouvez. Une fois arrêté, coupez le moteur et gardez les mains sur le volant.
+-|Contrôle · Témoin|l03 séquence piéton|Bonjour, police de Los Santos. On essaie de comprendre ce qui vient de se passer dans le quartier. Vous avez une minute pour me dire ce que vous avez vu ?
+-|Périmètre · Accident|l04 séquence balisage|/m LSPD ! Accident devant vous, ralentissez et suivez la déviation. Ne vous arrêtez pas et laissez le passage libre pour les secours.
+-|Route · Sommation|t01 arrêt initial police véhicule|/m LSPD ! Rangez-vous à droite dès que vous pouvez.
+-|Contrôle · Motif|t02 infraction explication|Je vous ai arrêté pour [motif].
+-|Contrôle · Vérification|t03 documents radio|/me compare les papiers avec la plaque du véhicule.
+-|Contrôle · Avertissement|t04 prévention rappel|Ça ira pour cette fois, je vous laisse un avertissement. Soyez prudent.
+-|Contrôle · Verbalisation|t05 amende|/me donne la contravention au conducteur.
+-|Contrôle · Piéton|t06 pied radio|/r [unité] en contrôle piéton à [zone]. Je rappelle quand c'est fini.
+-|Contrôle · Piéton|t07 échange|On nous a signalé [motif] par ici. Vous avez vu quelque chose ?
+-|Contrôle · Piéton|t08 départ|Merci pour votre temps. Bonne journée.
+-|Poursuite · Relais|t09 direction position|/r [unité], toujours au visuel à [zone], direction [direction].
+-|Poursuite · Signalement|t10 fuite véhicule|/r Véhicule recherché, [véhicule], plaque [plaque]. Vu pour la dernière fois à [lieu].
+-|Poursuite · Fin|t11 interception|/r [unité], poursuite terminée à [zone]. Le bilan arrive.
+-|Interpellation · Palpation|t12 sécurité|Avant que je vous fouille, vous avez quelque chose de coupant sur vous ?
+-|Interpellation · Effets|t13 inventaire|/me met les affaires de la personne dans un sachet et l'étiquette.
+-|Interpellation · Remise|t14 transport|/me donne la fiche de transfert et les affaires à l'agent d'accueil.
+-|Secours · Accident|t15 première arrivée|/r [unité] sur un accident à [zone]. Je regarde s'il y a des blessés.
+-|Secours · Contact|t16 victime|Police de Los Santos. Les secours arrivent. Vous pouvez me parler ?
+-|Secours · Réouverture|t17 circulation|/r [unité], la route est dégagée à [zone]. C'est terminé.
+-|Anti-gangs · Contact|t18 riverain discret|Bonjour. On peut s'écarter un peu pour discuter, si vous préférez.
+-|Anti-gangs · Observation|t19 observation quartier|/r [george] en observation sur [zone]. Pas besoin d'appui pour l'instant.
+-|Anti-gangs · Entretien|t20 témoin|Qu'est-ce que vous avez vu, vous ? Et qu'est-ce qu'on vous a dit ?
+-|Enquête · Caméra|t21 vidéo|Vous avez des caméras sur la rue ? Je peux regarder avec vous ?
+-|Enquête · Photo|t22 preuves photo|/me prend des photos des lieux.
+-|Enquête · Déposition|t23 relecture|Je vous relis votre déclaration. Vous voulez corriger quelque chose ?
+-|Appui · Arrivée|t24 relais|/r [unité] à [zone], en appui. Je me mets où ?
+-|Appui · Périmètre|t25 périmètre|/m LSPD ! Restez derrière le périmètre, s'il vous plaît.
+-|Appui · Relève|t26 relève|/r [unité], relève faite à [zone]. Je reste sur place.
+-|Patrouille · Secteur|t27 ronde|/r [unité] en patrouille sur [zone], disponible.
+-|Patrouille · Retour|t28 service|/r [unité], je rentre au poste pour un rapport. Je reste à l'écoute.
+-|Intervention · Arme|t29 arme sommation|/m LSPD ! Lâchez ça et montrez-moi vos mains !
+-|Caméra piéton · Début|e01 caméra piéton thorax activation|/me allume sa caméra piéton.
+-|Caméra piéton · Fin|e02 caméra arrêt|/me éteint sa caméra piéton.
+-|Caméra piéton · Contrôle|e03 caméra voyant|/me vérifie que sa caméra piéton enregistre.
+-|Caméra piéton · Information|e04 caméra prévenir|Pour information, ma caméra piéton enregistre.
+-|Caméra piéton · Exploitation|e05 vidéo archives hiérarchie|/r Un superviseur peut me rappeler pour garder les images du dossier [référence] ?
+-|Caméra piéton · Retour|e06 caméra borne charge|/me repose sa caméra piéton sur la borne de charge.
+-|Insigne · Présentation|e07 matricule grade|Bonjour, [grade] [nom], police de Los Santos, matricule [matricule].
+-|Insigne · Présentation|e08 insigne galons|/me montre son insigne, grade et matricule visibles.
+-|UPS · Radio|e09 radio fixe|/me décroche la radio de bord.
+-|UPS · Ordinateur|e10 ordinateur bdd plaque|/me tape la plaque [plaque] sur l'ordinateur de bord.
+-|UPS · Éclairage|e11 projecteur|/me tourne le projecteur vers [repère].
+-|UPS · Départ|e12 vérification matériel|/me vérifie le râtelier et la radio avant de partir.
+-|UPS · Transport|e13 grille arrière|/me vérifie la banquette arrière et la grille avant le transport.
+-|UPS · Transport|e14 ouverture portière|/me fait le tour et ouvre la portière arrière.
+-|UPS · Dashcam avant|e15 caméra avant|/me vérifie la caméra avant sur l'écran de bord.
+-|UPS · Dashcam arrière|e16 caméra arrière|/me vérifie la caméra arrière sur l'écran de bord.
+-|UPS · Identification|e17 numéro toit aérien|/r [unité] pour l'unité aérienne, numéro de toit [numéro UPS], on est à [zone].
+-|Appel 911 · Arrivée|h01 appelant riverains|Bonjour, police de Los Santos. C'est vous qui avez appelé ?
+-|Appel 911 · Écoute|h02 appelant récit|Prenez votre temps. Qu'est-ce qui s'est passé ?
+-|Appel 911 · Voisinage|h03 témoin voisinage|Bonsoir, désolé de vous déranger. Vous avez vu quelque chose de bizarre dans la rue ?
+-|Appel 911 · Suivi|h04 bilan sécurité|Avant que je parte, vous vous sentez en sécurité ici ?
+-|Appel 911 · Suivi|h05 contact plainte|Si autre chose vous revient, appelez le poste et donnez le numéro [référence].
+-|Appel 911 · Radio|h06 sans contact|/r [unité] à [zone], personne sur place. Supervision, vous pouvez rappeler l'appelant ?
+-|Patrouille · Binôme|h07 café pause|Je prends un café avant qu'on reparte. Je t'en ramène un ?
+-|Patrouille · Binôme|h08 relève secteur|Tu connais bien le coin ? Montre-moi où tu passes d'habitude.
+-|Patrouille · Binôme|h09 retour intervention|Ça va, après tout à l'heure ? On peut se poser deux minutes.
+-|Patrouille · Quartier|h10 commerce|Bonjour, je passe prendre des nouvelles. Ça va depuis la dernière fois ?
+-|Patrouille · Quartier|h11 école|Ça se passe bien au passage piéton, à la sortie de l'école ?
+-|Patrouille · Quartier|h12 fête nationale|Vous faites quoi pour le 4 juillet ?
+-|Patrouille · Quartier|h13 thanksgiving|Vous restez à Los Santos pour Thanksgiving ?
+-|Hiérarchie · Relais|h14 sergent relève|/r [unité], un superviseur peut venir prendre le relais à [zone] ?
+-|Hiérarchie · Presse|h15 presse médias|Je ne peux pas répondre à la presse. Je vous donne le contact de la personne qui s'en occupe.
+-|Hiérarchie · Public|h16 réclamation|Je comprends. Vous voulez que j'appelle mon supérieur ?
+-|Hiérarchie · Compte rendu|h17 rapport|Sergent, je vous dis ce que j'ai vu, puis ce que les témoins m'ont dit.
+-|Hiérarchie · Syndicat|h18 syndicat affaires internes|Je veux un représentant du syndicat avec moi pour cet entretien.
+-|Coordination · Comté|h19 shérif comté|/r Supervision, vous pouvez prévenir le bureau du shérif pour [lieu] ?
+-|Coordination · Relais|h20 interservices|/r [unité], qui prend la suite à [lieu] ?
+-|Contact · Apaisement|h21 dialogue tension|Je vous écoute. Reprenez depuis le début, tranquillement.
+-|Contact · Consentement|h22 fouille accord|Je peux regarder dans votre sac ?
+-|Contact · Refus|h23 réponse refus|D'accord, vous refusez. Je vous explique la suite.
+-|Contact · Après incident|h24 secours blessure|Vous êtes blessé ? Je peux appeler les secours.
+-|Enquête · Faits|h25 rapport gestes|/me relit ses notes et complète son rapport.
+-|Renfort|u01 appel|/r [unité] à [zone], qui peut me rejoindre ?
+-|Renfort|u02 urgent|/r [unité], renfort immédiat sur ma balise !
+-|Renfort|u03 rappel|/r Supervision, quelqu'un a pris ma demande d'appui ?
+-|Renfort|u04 effectif|/r [unité], il me faut une deuxième patrouille à [zone].
+-|Renfort|u05 depart|/r [unité], je prends. J'arrive sur ta balise.
+-|Renfort|u06 trajet|/r [unité], on arrive à deux.
+-|Renfort|u07 delai|/r [unité], je suis à deux minutes.
+-|Renfort|u08 position|/r Tu peux me redonner ta position exacte ?
+-|Renfort|u09 arrivee|/r [unité] sur place à [zone].
+-|Renfort|u10 jonction|/r [unité], je suis avec la patrouille qui a appelé.
+-|Renfort|u11 releve|/r [unité], on prend la suite. Vous pouvez y aller.
+-|Renfort|u12 annulation|/r [unité], annulez ma demande, c'est bon.
+-|Braquage|b01 alerte|/r Supervision, braquage signalé à [lieu]. Quelqu'un est déjà sur place ?
+-|Braquage|b02 depart|/r [unité], je prends l'appel pour le braquage à [lieu].
+-|Braquage|b03 constat|/r [unité] à [zone]. Je ne vois rien depuis l'extérieur.
+-|Braquage|b04 supervision|/r Supervision, il me faut un superviseur à [zone] pour le braquage.
+-|Braquage|b05 negociateur|/r Qui est disponible pour prendre le contact à [zone] ?
+-|Braquage|b06 public|/m LSPD ! Éloignez-vous du bâtiment, laissez la rue libre !
+-|Braquage|b07 temoin|Vous étiez à l'intérieur ? Racontez-moi ce que vous avez vu.
+-|Braquage|b08 victimes|Vous avez vu quelqu'un de blessé avant de sortir ?
+-|Braquage|b09 sortie|/r Une personne vient de sortir. Je vais voir si elle a besoin de soins.
+-|Braquage|b10 otages|/r [unité], on me signale des otages à l'intérieur. Nombre à confirmer.
+-|Braquage|b11 bilan|/r Supervision, fin de braquage à [zone], [bilan].
+-|Braquage|b12 doute|/r [unité], j'ai vérifié à [zone]. Fausse alerte.
+-|Négociation|n01 contact|/m Ici le LSPD. Vous m'entendez ?
+-|Négociation|n02 nom|/m Je m'appelle [nom]. Comment vous voulez que je vous appelle ?
+-|Négociation|n03 ecoute|/m Je vous écoute. Qu'est-ce qui se passe là-dedans ?
+-|Négociation|n04 liaison|/r [unité], j'ai le contact, je continue à lui parler.
+-|Négociation|n05 blesses|/m Est-ce que quelqu'un a besoin d'un médecin ?
+-|Négociation|n06 nombre|/m Combien de personnes sont avec vous ?
+-|Négociation|n07 etat|/m Je peux parler à l'une d'elles ?
+-|Négociation|n08 soins|/m Laissez sortir la personne blessée, on va la soigner.
+-|Négociation|n09 demande|/m Vous voulez quoi ?
+-|Négociation|n10 reformuler|/m Si j'ai bien compris, vous voulez [demande]. C'est bien ça ?
+-|Négociation|n11 delai|/m Je dois demander à mon responsable. Laissez-moi une minute.
+-|Négociation|n12 radio|/r Ils demandent [demande]. Pour l'instant, je ne leur ai rien promis.
+-|Négociation|n13 reprise|/m Je suis toujours là. Vous m'entendez encore ?
+-|Négociation|n14 accord|/m D'accord. Dites-moi comment on fait.
+-|Négociation|n15 sortie|/m Prévenez-moi quand vous êtes prêt à sortir.
+-|Négociation|n16 fin|/r [unité], ça a coupé. J'essaie de les rappeler.
+-|Radio · Patrouille|q01 patrouille|/r Supervision de [unité], départ de [zone], disponible secteur [secteur].
+-|Radio · Effectif|q02 effectif|/r Supervision de [unité], je patrouille avec [collègue].
+-|Radio · Situation|q03 situation|/r [destinataire] de [unité], vous en êtes où ?
+-|Radio · Position|q04 position|/r [destinataire] de [unité], c'est quoi votre dernière position ?
+-|Radio · Soutien|q05 soutien|/r [destinataire] de [unité], on arrive. Vous avez encore besoin de monde ?
+-|Radio · Relève|q06 relève|/r Supervision de [unité], je reprends l'intervention à [zone].
+-|Radio · Départ poursuite|q07 départ poursuite|/r [unité], refus d'obtempérer à [zone], je pars en poursuite.
+-|Radio · Véhicule|q08 véhicule|/r [unité], véhicule en fuite, [véhicule], plaque [plaque], direction [direction].
+-|Radio · Progression|q09 progression|/r [unité], on passe [zone], direction [direction].
+-|Radio · Visuel|q10 visuel|/r [unité], toujours au visuel sur [zone].
+-|Radio · Relais|q11 relais|/r [unité], je passe en deux, je prends la radio.
+-|Radio · Perte de vue|q12 perte de vue|/r [unité], perdu de vue à [zone]. Dernière direction, [direction].
+-|Radio · Arrêt|q13 arrêt|/r [unité], véhicule à l'arrêt à [zone]. Il me faut une unité sur place.
+-|Radio · Fuite à pied|q14 fuite à pied|/r [unité], le conducteur part à pied à [zone], direction [direction].
+-|Radio · Reprise|q15 reprise|/r [unité], visuel repris à [zone], direction [direction].
+-|Radio · Fin de poursuite|q16 fin de poursuite|/r Supervision de [unité], fin de poursuite à [zone]. [bilan].
+-|Radio · Signalement|q17 signalement|/r [unité], signalement : [description]. Vu pour la dernière fois à [lieu].
+-|Radio · Tenue|q18 tenue|/r [unité], tenue du suspect, [tenue]. Il part vers [direction].
+-|Radio · Véhicule recherché|q19 véhicule recherché|/r [unité], véhicule recherché, [véhicule], plaque [plaque].
+-|Radio · Occupants|q20 occupants|/r [unité], [nombre] à bord, [véhicule], plaque [plaque].
+-|Radio · Contrôle|q21 contrôle|/r [unité], contrôle à [zone], [véhicule], plaque [plaque].
+-|Radio · Plaque|q22 plaque|/r [unité], pour la plaque, c'est [plaque].
+-|Radio · Identification|q23 identification|/r [unité], identité donnée au contrôle, [personne]. Je vérifie.
+-|Radio · Clôture|q24 clôture|/r Supervision de [unité], terminé à [zone]. Je suis disponible.

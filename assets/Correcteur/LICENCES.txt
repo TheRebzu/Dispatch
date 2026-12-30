@@ -1,0 +1,10 @@
+Le correcteur est un programme séparé, lancé par Dispatch.
+
+grammalecte   Grammalecte 2.3.0, par Olivier R. Licence GPL 3, voir grammalecte\LICENSE.txt.
+              https://grammalecte.net
+              Copie réduite : le thésaurus, les tests, le serveur et les autres dictionnaires ont été retirés.
+              Aucun fichier restant n'a été modifié.
+
+python        Python, par la Python Software Foundation. Licence PSF, voir python\LICENSE.txt.
+              https://www.python.org
+              Copie réduite aux modules dont le correcteur a besoin.
