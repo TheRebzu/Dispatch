@@ -773,6 +773,20 @@ partial class Radio
             var beacon=Replies(HeardRadio("[02:19:35] {[ [LSPD] Hugo_Petit (Officier probatoire) a activé sa balise GPS (n°1). ]}\r\n",clock,"X"),"Morel");
             if(!beacon[0].msg.EndsWith("en route sur votre balise."))throw new Exception("Balise");
             if(Replies(new Call{sender="Erik Tandel",text="Merci d'arrêter avec vos balises !"},"Morel")[0].msg!="/r Tandel de Morel, reçu.")throw new Exception("Radio simple");
+            // Appels tels que les joueurs les passent : message coupé, officier à terre, indicatif de celui qui parle.
+            var cut=HeardRadio("[02:19:10] ** [FREQ 1: CENTRAL] Tom_Doe (Officier) dit: U12, besoin de renfort, on est deux sur\n[02:19:10] Willow.\n[02:19:10] * Bob Dupont court.\n",clock,"X");
+            if(cut.place!="Willowfield" || !cut.text.EndsWith("sur Willow."))throw new Exception("Radio coupée : "+cut.text);
+            var down=new Call{sender="Tom Doe",text="U12 Officier à terre sur Idlewood, demande d'une unité médicalisé",place="Idlewood"};
+            if(Replies(down,"Morel")[0].msg!="/r Doe de Morel, reçu, en route vers Idlewood." || !Detect("[FREQ 1: CENTRAL] X dit: "+down.text).StartsWith("Secours") ||
+               Detect("[FREQ 1: CENTRAL] X dit: Doe de Morel, reçu, en route sur votre balise.")!="")throw new Exception("Officier à terre");
+            if(Replies(new Call{sender="Tom Doe",text="L12 pour la SAM14 parlez."},"Morel")[0].msg!="/r Doe de Morel, transmettez." ||
+               !Replies(new Call{sender="Tom Doe",text="Morel pour Doe, vous êtes où ?"},"Morel")[0].msg.Contains("[zone]"))throw new Exception("Interpellation radio");
+            string later="\n[02:19:20] ** [FREQ 1: CENTRAL] Tom_Doe (Officier) dit: ";
+            if(HeardRadio(later+"besoin de renfort"+later+"Ici Union 12, débute la patrouille depuis\n[02:19:20] Market.",clock,"X").text!="besoin de renfort")throw new Exception("Annonce de service");
+            foreach(var pair in new Dictionary<string,string>{{"Ici Union 12 composé de deux agents","UNION 12"},{"L12 pour la SAM14 parlez","SAM14"},{"Supervision de U12, départ","U12"},
+                {"1L12 contrôle d'un véhicule","1L12"},{"LINCOLN14, à toutes les unités","LINCOLN14"},{"Doe de Morel, reçu",""}})
+                if(SpokenUnit(pair.Key)!=pair.Value)throw new Exception("Indicatif entendu : "+pair.Key);
+            Console.WriteLine("OK appels radio coupés, officier à terre, interpellation et indicatifs");
             string tower="[02:12:36] [Tour de Contrôle au 911]: De: 555 - 0100\n[02:12:36] [Localisation] Main Street, Commerce, 206, Los Santos\n"+
                 "[02:12:36] [Description]: La propriété est en train d'être cambriolée !\n";
             var emergency=Heard911(tower,clock);
@@ -790,7 +804,9 @@ partial class Radio
             if(mine.Count!=3 || mine[0].Value!="Action : ouvre la portière et recule." || mine[1].Value!="Radio : reçu")throw new Exception("Déroulé du chat");
             f.quickGroup=Array.IndexOf(f.quickGroups,ReplyGroup);
             f.PickGroup();
-            if(f.choices.Count!=35 || ServiceCalls("Inspecteur","Morel")[0].msg!="/r Supervision de l'inspecteur Morel, prise de service, je suis dans l'attente d'une affectation." || !ServiceCalls("Sergent","X")[1].msg.StartsWith("/r Supervision du sergent X"))throw new Exception("Radio vide");
+            if(f.choices.Count!=37 || ServiceCalls("Inspecteur","Morel")[0].msg!="/r Ici l'inspecteur Morel, prise de service, en attente d'affectation." ||
+               ServiceCalls("Sergent","X")[1].msg!="/r Ici [unité], composé du sergent X et de [collègue]. Début de patrouille depuis [zone]." ||
+               ServiceCalls("","X")[3].msg!="/r Ici X, fin de service. Bonne soirée à tous.")throw new Exception("Radio vide");
             f.ChangeSection(1);
             if(f.choices[f.cursor].id!="q07" || f.QuickLines("")[2].IndexOf("refus")<0)throw new Exception("Page poursuite");
             f.ChangeSection(-1);

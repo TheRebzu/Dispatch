@@ -28,6 +28,7 @@ partial class Radio
         {"état",new[]{"fluide","ralenti","dense","bloqué"}},
         {"poste",new[]{"Pershing Square","Dillimore","Montgomery","Market"}},
         {"véhicule",new[]{"berline","coupé","SUV","moto","fourgon","pick-up","vélo"}},
+        {"raison",new[]{"tâches administratives","un rapport","un entretien","une formation","un concours"}},
         {"durée",new[]{"5 minutes","10 minutes","15 minutes","20 minutes"}},
         {"délai",new[]{"une minute","deux minutes","cinq minutes"}},
         {"état observé",new[]{"Bilan en cours","Personne consciente","Personne inconsciente"}},
@@ -237,6 +238,7 @@ partial class Radio
             string value=edits[name].Trim();
             bool indicatif=name=="unité" || name=="george";
             if(!ValidValue(value) || (indicatif && (IdentityError("unité",value.ToUpperInvariant())!="" || (name=="george" && Kind(value)!="G"))) ||
+                ((name=="zone" || name=="lieu") && !value.Any(Char.IsLetter)) ||
                 (name=="nombre" && !Regex.IsMatch(value,@"^[1-9]\d?$")))
             {
                 field=Array.IndexOf(fields,name);

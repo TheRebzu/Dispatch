@@ -129,7 +129,7 @@ Chaque scène est découpée en étapes, dans l'ordre d'une intervention.
 - **Annonces** : poursuite, signalement, contrôle, renfort.
 - **Recherches** : `/rechercherplaque`, `/bddrecherche`, `/rechercheradresse`. La commande est écrite dans le chat, jamais
   envoyée.
-- **Service** : prise et fin de service avec le grade et le nom.
+- **Service** : prise de service, départ en patrouille avec l'équipage, standby au poste et fin de service, avec le grade et le nom.
 
 ## Suggestions, favoris, récentes
 

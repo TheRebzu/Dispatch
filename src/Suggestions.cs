@@ -43,6 +43,8 @@ partial class Radio
         if (!s.Contains("[freq "))
             return "";
         s = Regex.Split(s, @" dit\s*:\s*").Last();
+        if (Regex.IsMatch(s, @"\b(recu|bien pris)\b.*\ben route\b"))
+            return "";
         if (Regex.IsMatch(s, @"\b(fin de braquage|fausse alerte|levee de doute|annulez? (ma demande|les renforts?)|plus besoin de renforts?)\b"))
             return "Fin d’appui|r28 c11 v02";
         if (Regex.IsMatch(s, @"\b(negociateur|negociation|otages?)\b"))
@@ -77,7 +79,7 @@ partial class Radio
             return "Fin de contrôle|r13 r02";
         if (s.Contains("fin de poursuite") || s.Contains("fin d'intervention"))
             return "Fin d'intervention|c11 r28 r02";
-        if (Regex.IsMatch(s, @"\b(blesse|blessee|blesses|ambulance|secours)\b"))
+        if (Regex.IsMatch(s, @"\b(blesse|blessee|blesses|ambulance|secours|a terre|medicalisee?)\b"))
             return "Secours|r27 s05 s06 r23";
         if (Regex.IsMatch(s, @"\b(renforts?|appui|balise|assistance)\b"))
             return "Appui demandé|u05 u06 u07 u08 u09 t24";
@@ -88,7 +90,7 @@ partial class Radio
             return "Pause signalée sur la radio|v02 c12";
         if (Regex.IsMatch(s, @"\b(george|anti-gang|antigang)\b"))
             return "Division anti-gangs|g01 g02 g05 g06";
-        if (s.Contains("prise d'ecoute") || s.Contains("debut de patrouille"))
+        if (Regex.IsMatch(s, @"\b(prise d.ecoute|prise de service|debute? (de |sa |la )?patrouille)\b"))
             return "Prise de service|c02 r02 c12";
         return "";
     }

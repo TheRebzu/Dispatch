@@ -35,14 +35,14 @@
 -|Actions|x35 me menottes|/me sort ses menottes et tente de les passer aux poignets de la personne.
 -|Actions|x36 me documents|/me rend les papiers au conducteur par la fenêtre.
 # Appels en clair. Remplacer les champs entre crochets avant de transmettre.
--|Radio · Service|r01 debut prise vacation patrouille|/r Supervision, [unité] en service sur [zone].
+-|Radio · Service|r01 debut prise vacation patrouille|/r Ici [unité], début de service et de patrouille depuis [zone].
 -|Radio · Service|r02 dispo libre|/r [unité] disponible pour appel sur [zone].
 -|Radio · Service|r03 reçu compris|/r Bien reçu, on prend l'appel.
 -|Radio · Service|r04 depart eta delai|/r [unité] en route pour [lieu], j'y suis dans [délai].
 -|Radio · Service|r05 arrive sur place|/r [unité] sur place à [zone]. Je vous rappelle dès que j'en sais plus.
 -|Radio · Service|r06 repete incompris|/r Supervision, ça a coupé. Vous pouvez répéter l'adresse ?
--|Radio · Service|r07 indispo rapport|/r [unité] au poste pour un rapport, indisponible.
--|Radio · Service|r08 fin vacation|/r Supervision, [unité] rentre au poste, fin de service.
+-|Radio · Service|r07 indispo rapport standby|/r Ici [unité], standby au poste pour [raison].
+-|Radio · Service|r08 fin vacation|/r [unité], retour au poste pour une fin de service. Bonne soirée à tous !
 -|Radio · Service|r09 releve|/r Quelqu'un peut nous relever à [zone] ? On a un transport à faire.
 -|Radio · Service|r10 superviseur chef|/r Il me faudrait un superviseur à [zone], pour [motif].
 -|Radio · Route|r11 traffic stop vehicule plaque|/r [unité] en contrôle routier à [zone]. [véhicule], plaque [plaque], [nombre] à bord.
@@ -57,11 +57,11 @@
 -|Radio · Poursuite|r20 perdu visuel|/r Perdu de vue à [lieu]. Dernière direction, [direction].
 -|Radio · Poursuite|r21 abandon danger|/r [unité], j'arrête la poursuite, trop dangereux pour les gens. Dernier visuel à [lieu].
 -|Radio · Poursuite|r22 arret|/r Véhicule arrêté à [zone], [nombre] à bord. Je vous tiens au courant.
--|Radio · Urgence|r23 renfort soutien|/r [unité] à [zone], il me faut une unité pour [motif]. Arrivez par [voie].
+-|Radio · Urgence|r23 renfort soutien toutes unites|/r [unité], à toutes les unités. Besoin de renfort à [zone] pour [motif].
 -|Radio · Urgence|r24 urgent danger assistance|/r Urgent, [unité] à [zone], renforts tout de suite ! [danger observé].
--|Radio · Urgence|r25 tirs coups de feu|/r J'entends des coups de feu depuis [zone]. Quelqu'un a un visuel ?
--|Radio · Urgence|r26 agent blesse officier|/r Urgent, collègue blessé à [zone] ! Il me faut les secours et du renfort. Arrivez par [voie].
--|Radio · Urgence|r27 ambulance medics ems|/r Il me faut les secours à [zone] pour [nombre] blessé(s). [état observé]. Arrivez par [voie].
+-|Radio · Urgence|r25 tirs coups de feu|/r [unité], coups de feu à [zone] ! Quelqu'un a un visuel ?
+-|Radio · Urgence|r26 agent blesse officier terre medicalisee|/r [unité], officier à terre à [zone] ! Demande d'une unité médicalisée.
+-|Radio · Urgence|r27 ambulance medics ems medicalisee|/r [unité], demande d'une unité médicalisée à [zone], [nombre] blessé(s). [état observé].
 -|Radio · Urgence|r28 annuler soutien|/r C'est calmé ici. Ceux qui sont en route, vous pouvez repartir.
 -|Radio · Urgence|r29 perimetre|/r Périmètre en place à [zone]. Laissez [voie] libre pour les secours.
 -|Radio · Urgence|r30 canal priorite|/r Laissez la radio libre, s'il vous plaît, c'est urgent.
@@ -72,7 +72,7 @@
 -|Radio · Transport|r35 interpellation|/r [unité] à [zone], une personne interpellée. Quelqu'un peut faire le transport ?
 -|Radio · Transport|r36 depart poste|/r [unité] quitte [zone] avec [nombre] interpellé(s), direction [poste].
 -|Radio · Transport|r37 arrivee cellules|/r [unité] arrivée à [poste], indisponible le temps de la prise en charge.
--|Radio · Transport|r38 remise|/r Transport terminé à [poste]. [unité] reprend la patrouille.
+-|Radio · Transport|r38 remise|/r [unité], transport terminé. On reprend la patrouille depuis [poste].
 # Droits RP. Séquence à adapter au règlement du serveur.
 -|Droits 01|d01 miranda debut arrestation motif|Vous êtes en état d'arrestation pour [motif]. Je vais vous lire vos droits.
 -|Droits 02|d02 miranda silence|Vous avez le droit de garder le silence. Tout ce que vous direz pourra être retenu contre vous devant un tribunal.
@@ -145,13 +145,13 @@
 -|Secours|s05 medics bilan|Vous pouvez me dire votre prénom ? Qu'est-ce qui s'est passé ?
 -|Secours|s06 secours acces|Laissez passer les ambulanciers. Si vous avez vu l'accident, attendez-moi sur le trottoir.
 # Compléments radio
--|Radio · Service|c01 prise ecoute patrouille|/r [unité] à l'écoute, départ de [zone].
--|Radio · Service|c02 composition equipage|/r Supervision, [unité] en patrouille avec [collègue].
--|Radio · Service|c03 code 7 pause repas|/r [unité], demande de code 7, [durée].
+-|Radio · Service|c01 prise ecoute patrouille|/r Ici [unité], début de patrouille depuis [zone].
+-|Radio · Service|c02 composition equipage|/r Ici [unité], équipage avec [collègue]. Début de patrouille depuis [zone].
+-|Radio · Service|c03 code 7 pause repas|/r Ici [unité], demande de code 7 d'environ [durée].
 -|Radio · Service|c04 code 7 retour pause|/r [unité] de retour de pause, disponible sur [zone].
 -|Radio · Service|c05 fin service retour qg|/r [unité] rentre au poste, fin de service. Bonne patrouille à tous.
--|Radio · Route|c06 controle court vehicule|/r [unité], contrôle d'un véhicule à [zone]. [véhicule], une personne à bord.
--|Radio · Route|c07 controle multiple|/r [unité], contrôle à [zone]. [véhicule], [nombre] à bord. Je vous donne la plaque juste après.
+-|Radio · Route|c06 controle court vehicule|/r [unité], contrôle à [zone]. [véhicule], occupé une fois.
+-|Radio · Route|c07 controle multiple|/r [unité], contrôle à [zone]. [véhicule], occupé [nombre] fois. Plaque à suivre.
 -|Radio · Route|c08 plaque verification|/r Supervision, pour le contrôle, plaque [plaque]. Vous avez quelque chose ?
 -|Radio · Appui|c09 balise gps renfort|/r [unité], j'ai besoin d'appui sur ma balise à [zone] pour [motif].
 -|Radio · Appui|c10 balise gps arrivee|/r [unité] en route sur la balise. Le point de rendez-vous est bon ?
@@ -167,11 +167,11 @@
 -|Radio · Route|v03 controle court|/r [unité] en contrôle routier à [zone].
 -|Radio · Route|v04 plaque suite|/r Pour le contrôle, plaque [plaque].
 -|Radio · Appui|v05 demande position|/r Vous êtes où exactement ? Je n'ai pas la balise.
--|Radio · Appui|v06 soutien assistance|/r [unité], j'arrive en soutien sur le dernier appel.
+-|Radio · Appui|v06 soutien assistance|/r [unité], on converge vers le dernier appel.
 -|Radio · Service|v07 retour pause|/r [unité] de retour de pause.
 -|Radio · Service|v08 retour fin vacation|/r [unité], fin de service. Bonne soirée à tous.
 -|Radio · Position|p00 position ici quartier secteur localisation|/r [unité], position actuelle : [zone].
--|Radio · Position|p06 ici renfort position quartier|/r [unité], il me faut du renfort à [zone].
+-|Radio · Position|p06 ici renfort position quartier toutes unites|/r [unité], à toutes les unités. Besoin de renfort à [zone].
 -|Droits · Lecture complète|l01 séquence miranda|Vous avez le droit de garder le silence. Tout ce que vous direz pourra être retenu contre vous devant un tribunal. Vous avez le droit de consulter un avocat avant toute question et de l'avoir à vos côtés pendant l'interrogatoire. Si vous n'avez pas les moyens de payer un avocat, un avocat pourra vous être commis d'office avant l'interrogatoire. Si vous acceptez de répondre, vous pouvez arrêter à tout moment et demander à parler à un avocat. Vous avez compris vos droits ? Vous voulez que je reprenne un point ?
 -|Route · Arrêt sécurisé|l02 séquence sommation|/m LSPD ! Ralentissez et arrêtez-vous sur la droite dès que vous pouvez. Une fois arrêté, coupez le moteur et gardez les mains sur le volant.
 -|Contrôle · Témoin|l03 séquence piéton|Bonjour, police de Los Santos. On essaie de comprendre ce qui vient de se passer dans le quartier. Vous avez une minute pour me dire ce que vous avez vu ?
@@ -247,14 +247,14 @@
 -|Contact · Refus|h23 réponse refus|D'accord, vous refusez. Je vous explique la suite.
 -|Contact · Après incident|h24 secours blessure|Vous êtes blessé ? Je peux appeler les secours.
 -|Enquête · Faits|h25 rapport gestes|/me relit ses notes et complète son rapport.
--|Renfort|u01 appel|/r [unité] à [zone], qui peut me rejoindre ?
+-|Renfort|u01 appel|/r [unité], à toutes les unités. Qui peut me rejoindre à [zone] ?
 -|Renfort|u02 urgent|/r [unité], renfort immédiat sur ma balise !
 -|Renfort|u03 rappel|/r Supervision, quelqu'un a pris ma demande d'appui ?
 -|Renfort|u04 effectif|/r [unité], il me faut une deuxième patrouille à [zone].
--|Renfort|u05 depart|/r [unité], je prends. J'arrive sur ta balise.
--|Renfort|u06 trajet|/r [unité], on arrive à deux.
+-|Renfort|u05 depart|/r [unité], reçu, en route sur votre balise.
+-|Renfort|u06 trajet|/r [unité], on converge vers vous, on est deux.
 -|Renfort|u07 delai|/r [unité], je suis à deux minutes.
--|Renfort|u08 position|/r Tu peux me redonner ta position exacte ?
+-|Renfort|u08 position|/r Vous pouvez me redonner votre position exacte ?
 -|Renfort|u09 arrivee|/r [unité] sur place à [zone].
 -|Renfort|u10 jonction|/r [unité], je suis avec la patrouille qui a appelé.
 -|Renfort|u11 releve|/r [unité], on prend la suite. Vous pouvez y aller.
@@ -305,9 +305,9 @@
 -|Radio · Fin de poursuite|q16 fin de poursuite|/r Supervision de [unité], fin de poursuite à [zone]. [bilan].
 -|Radio · Signalement|q17 signalement|/r [unité], signalement : [description]. Vu pour la dernière fois à [lieu].
 -|Radio · Tenue|q18 tenue|/r [unité], tenue du suspect, [tenue]. Il part vers [direction].
--|Radio · Véhicule recherché|q19 véhicule recherché|/r [unité], véhicule recherché, [véhicule], plaque [plaque].
+-|Radio · Véhicule recherché|q19 véhicule recherché|/r [unité], véhicule recherché, [véhicule], plaque [plaque]. Soyez vigilants.
 -|Radio · Occupants|q20 occupants|/r [unité], [nombre] à bord, [véhicule], plaque [plaque].
 -|Radio · Contrôle|q21 contrôle|/r [unité], contrôle à [zone], [véhicule], plaque [plaque].
--|Radio · Plaque|q22 plaque|/r [unité], pour la plaque, c'est [plaque].
+-|Radio · Plaque|q22 plaque propriétaire|/r [unité], plaque [plaque], le véhicule appartient à [propriétaire].
 -|Radio · Identification|q23 identification|/r [unité], identité donnée au contrôle, [personne]. Je vérifie.
 -|Radio · Clôture|q24 clôture|/r Supervision de [unité], terminé à [zone]. Je suis disponible.

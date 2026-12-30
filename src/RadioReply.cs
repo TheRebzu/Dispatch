@@ -35,11 +35,18 @@ partial class Radio
         return list;
     }
 
+    // Long messages are cut by the server : the end follows on a bare line with the same time.
+    static bool Follows(KeyValuePair<DateTime,string> line,DateTime at)
+    {
+        return line.Key==at && !Regex.IsMatch(line.Value,@"^[*\[({]|\b(dit|crie)\b[^:]*:");
+    }
+
     static bool Same(string a,string b){return norm(a.Replace('_',' ').Trim())==norm(b.Trim());}
 
     static string District(string text)
     {
-        text=Regex.Replace(text,@"\bWillwofield\b","Willowfield",RegexOptions.IgnoreCase);
+        text=Regex.Replace(text,@"\bWill(wofield|ow)\b","Willowfield",RegexOptions.IgnoreCase);
+        text=Regex.Replace(text,@"\bPSHQ\b","Pershing Square",RegexOptions.IgnoreCase);
         return districts.FirstOrDefault(d=>Regex.IsMatch(text,@"\b"+d+@"\b",RegexOptions.IgnoreCase)) ?? "";
     }
 
@@ -48,13 +55,15 @@ partial class Radio
     {
         var log=Dated(chat,now);
         Call fallback=null;
-        foreach(var line in log.AsEnumerable().Reverse())
+        for(int i=log.Count-1;i>=0;i--)
         {
+            var line=log[i];
             if(now-line.Key>TimeSpan.FromMinutes(3))continue;
             var m=Regex.Match(line.Value,@"^\*\* \[FREQ [^\]]+\] ([\p{L}_'-]+)(?: \([^)]*\))? dit ?: (.+)$");
             if(!m.Success)m=Regex.Match(line.Value,@"^\{\[ \[LSPD\] ([\p{L}_'-]+)(?: \([^)]*\))? (a activé sa balise GPS.*?)\s*\]\}$");
             if(!m.Success || Same(m.Groups[1].Value,self))continue;
             string text=m.Groups[2].Value.Trim();
+            for(int j=i+1;j<log.Count && line.Value[0]=='*' && Follows(log[j],line.Key);j++)text+=" "+log[j].Value;
             string place=District(text);
             if(text.Contains("((") || text.Contains("http") || text.Contains("[OOC]"))continue;
             string sender=m.Groups[1].Value;
@@ -64,8 +73,8 @@ partial class Radio
             bool cleared=log.Any(x=>x.Key>=line.Key && x.Value.StartsWith("{[ [LSPD] "+sender+" ") && x.Value.Contains("a retiré sa balise"));
             if(cleared && norm(text).StartsWith("a active sa balise"))continue;
             call.beacon=!cleared && marker.Value!=null && marker.Value.Contains("a activé sa balise");
-            if(Regex.IsMatch(norm(text),@"\b(prise de service|debut de service|debut[e]? (de |sa )?patrouille|fin de service|recu|bien pris|merci)\b") &&
-               !Regex.IsMatch(norm(text),@"\b(tirs?|appui|renforts?|poursuite)\b"))
+            if(Regex.IsMatch(norm(text),@"\b(prise de service|prise d.ecoute|debut de service|debute? (de |sa |la )?patrouille|standby|fin de service|recu|bien pris|affirmatif|merci)\b") &&
+               !Regex.IsMatch(norm(text),@"\b(tirs?|appui|renforts?|poursuite|a terre)\b"))
             {
                 if(fallback==null)fallback=call;
                 continue;
@@ -107,14 +116,14 @@ partial class Radio
             to=heard.sender.Split(' ').Last();
             string s=norm(heard.text);
             bool beacon=heard.beacon || s.StartsWith("a active sa balise");
-            bool help=beacon || Regex.IsMatch(s,@"\b(renforts?|appui|assistance|soutien|balise|coups de feu|fusillade|braquage|poursuite)\b") &&
+            bool help=beacon || Regex.IsMatch(s,@"\b(renforts?|appui|assistance|soutien|balise|coups de feu|fusillade|braquage|poursuite|a terre|medicalisee?)\b") &&
                 !Regex.IsMatch(s,@"\b(fin de|annulez?|plus besoin|arreter)\b");
             string route="reçu, en route"+(heard.place!=""?" vers "+heard.place:beacon?" sur votre balise":"")+".";
             texts=new List<string>{"reçu.",route,"sur place.","quelle est votre position ?","répétez votre dernier message.","indisponible pour le moment."};
             if(help){texts.Remove(route);texts.Insert(0,route);}
             if(Regex.IsMatch(s,@"\b(fin de poursuite|fin de cp|fin d.intervention|fin de course poursuite)\b"))
                 texts=new List<string>{"reçu, je reprends ma patrouille.","besoin de monde pour le transport ?","un bilan des interpellations ?","vous avez besoin des secours ?","je reste sur place.","je suis de nouveau disponible."};
-            else if(Regex.IsMatch(s,@"\b(tirs?|coups de feu|fusillade)\b") && !s.Contains("fin de"))
+            else if(Regex.IsMatch(s,@"\b(tirs?|coups de feu|fusillade|a terre)\b") && !s.Contains("fin de"))
                 texts=new List<string>{route,"précisez votre position.","des blessés sur place ?","vous avez un signalement ?","sur place, je vous rejoins.","besoin d’une ambulance ?"};
             else if(Regex.IsMatch(s,@"\b(vehicule mort|pneu|hs|en panne|vehicule hors service)\b"))
                 texts=new List<string>{"vous êtes blessé ?","donnez votre position, je vous récupère.","je prends le relais.","vous avez besoin d’une dépanneuse ?","je vous rejoins.","qui est encore au visuel ?"};
@@ -122,8 +131,10 @@ partial class Radio
                 texts=new List<string>{"c’est mon UPS, numéro [numéro UPS].","je suis avec [collègue].","mon véhicule est immobilisé à [zone].","je passe avec [collègue].","on ramène le véhicule au poste.","vous avez le numéro de toit ?"};
             else if(Regex.IsMatch(s,@"\b(poursuite|refus d.obtemperer|course poursuite|cp)\b") && !s.Contains("fin de"))
                 texts=new List<string>{route,"dernière position et direction ?","vous avez la plaque ?","quel véhicule et combien à bord ?","je prends la radio.","toujours au visuel ?"};
-            else if(Regex.IsMatch(s,@"\b(rapport de situation|point de situation|votre position)\b"))
+            else if(Regex.IsMatch(s,@"\b(rapport de situation|point de situation|votre position|vous en etes ou|(vous etes|tu es|t.es) ou\s*(\?|$))"))
                 texts=new List<string>{"sur [zone], [situation].","je suis à [zone].","j’attends du renfort à [zone].","RAS sur [zone].","je vous rappelle dans une minute.","répétez votre dernier."};
+            else if(!help && Regex.IsMatch(s,@"\b(parlez|(me )?recevez[- ]vous|vous me recevez|etes[- ]vous la)\b"))
+                texts=new List<string>{"transmettez.","je vous reçois, je suis à [zone].","en intervention, je vous rappelle.","répétez votre dernier message."};
         }
         // Radio order : the person called, then the caller.
         foreach(string text in texts)
@@ -140,12 +151,14 @@ partial class Radio
         return name!=""?name.Split(' ').Last():unit!=""?unit:"[nom]";
     }
 
-    // Service call : rank and name, then status.
+    // Service call : "Ici", rank and name or call sign, then status and place.
     static List<Row> ServiceCalls(string grade,string me)
     {
-        string who=grade==""?"de "+me:(Regex.IsMatch(norm(grade),"^[aeiouh]")?"de l'":"du ")+grade.ToLowerInvariant()+" "+me;
-        return new[]{"prise de service, je suis dans l'attente d'une affectation.","fin de service."}.Select(t=>{
-            string message="/r Supervision "+who+", "+t;
+        string who=grade==""?me:(Regex.IsMatch(norm(grade),"^[aeiouh]")?"l'":"le ")+grade.ToLowerInvariant()+" "+me;
+        string crew=who.StartsWith("le ")?"du "+who.Substring(3):"de "+who;
+        return new[]{who+", prise de service, en attente d'affectation.","[unité], composé "+crew+" et de [collègue]. Début de patrouille depuis [zone].",
+            who+", standby au poste pour [raison].",who+", fin de service. Bonne soirée à tous."}.Select(t=>{
+            string message="/r Ici "+t;
             return new Row{id="reponse",key="-",cat="Annonce de service",template=message,msg=message,search=""};
         }).ToList();
     }
@@ -170,7 +183,7 @@ partial class Radio
         var live=calls.Where(c=>c!=null && c.at>sceneCutoff).OrderByDescending(c=>c.at).ToList();
         bool follow=rec.StartsWith("q09") || rec.StartsWith("q15") || rec.StartsWith("q16") || rec.StartsWith("q17") || rec.StartsWith("q21");
         if(!follow)foreach(var call in live)RadioPage(Replies(call,Surname()));
-        var pages=new List<string>{"q01 p00 p06 q03 q06 q24","q07 q08 q09 q10 q11 q12","q13 q14 q15 q16 r21 r28","q17 q18 q19 q20 q22 q23","q21 r12 u05 u09 u11 u12"};
+        var pages=new List<string>{"q01 p00 p06 q03 q06 q24","q07 q08 q09 q10 q11 q12","q13 q14 q15 q16 r21 r28","q17 q18 q19 q20 q22 q23","q21 r12 u05 u09 r26 u12"};
         int first=(rec.StartsWith("q15") || rec.StartsWith("q16"))?2:(rec.Contains("q07") || rec.StartsWith("q09"))?1:rec.Contains("q17")?3:rec.Contains("q21")?4:0;
         string priority=pages[first];
         foreach(var ids in pages.OrderByDescending(x=>x==priority))
@@ -225,8 +238,7 @@ partial class Radio
         string name=Regex.Escape(self).Replace("\\ ","[ _]");
         foreach(var line in Dated(chat,now))
         {
-            // Long messages are cut by the server : the end follows on a bare line.
-            if(open && line.Key==list.Last().Key && !Regex.IsMatch(line.Value,@"^[*\[({]|\b(dit|crie)\b[^:]*:"))
+            if(open && Follows(line,list.Last().Key))
             {
                 list[list.Count-1]=new KeyValuePair<DateTime,string>(line.Key,list.Last().Value+" "+line.Value);
                 continue;

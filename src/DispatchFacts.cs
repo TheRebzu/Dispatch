@@ -76,6 +76,15 @@ partial class Radio
         return facts.Where(p=>allowed.Contains(p.Key) && ValidValue(p.Value)).ToDictionary(p=>p.Key,p=>p.Value);
     }
 
+    // Call sign of the speaker : "Ici U57, ...", "L52 pour S61, ..." or "Supervision de U58, ...".
+    static string SpokenUnit(string text)
+    {
+        const string sign=@"[1-9]?(?:lincoln|adam|george|sam|union|henry|[ALGSHU])\s?\d{1,3}\b";
+        var m=Regex.Match(text,@"(?i)^(?:"+sign+@" (?:de|pour|à)|[\p{L}-]+ de) (?:la )?("+sign+")");
+        if(!m.Success)m=Regex.Match(text,@"(?i)^(?:ici |de )?("+sign+")");
+        return m.Groups[1].Value.ToUpperInvariant();
+    }
+
     readonly HashSet<Row> autoRows=new HashSet<Row>();
     static string VisualState(string text,long now)
     {
@@ -92,9 +101,8 @@ partial class Radio
         var heard=HeardRadio(chat,now,IdentityValue("nom"));
         if(heard!=null && heard.at>sceneCutoff)
         {
-            var sender=Regex.Match(heard.text,@"(?i)^(?:ici\s+)?([1-9]?(?:lincoln|adam|george|sam|[ALGSHU])\s?\d{1,3})(?:,|\s+(?:pour|à|reprend)\b)");
-            var from=Regex.Match(heard.text,@"(?i)^[\w -]{1,14} de ([1-9]?[ALGSHU]\d{1,3})\b");
-            facts["destinataire"]=from.Success?from.Groups[1].Value.ToUpperInvariant():sender.Success?sender.Groups[1].Value.ToUpperInvariant():heard.sender.Split(' ').Last();
+            string spoken=SpokenUnit(heard.text);
+            facts["destinataire"]=spoken!="" && spoken!=unit?spoken:heard.sender.Split(' ').Last();
             if(heard.place!="" && !facts.ContainsKey("lieu"))facts["lieu"]=heard.place;
             if(facts.Count==1 || (facts.Count==2 && facts.ContainsKey("lieu")))
             {
