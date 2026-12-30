@@ -141,8 +141,9 @@ class Corrector:
 
 
 def main():
-    for stream in (sys.stdin, sys.stdout):
-        stream.reconfigure(encoding="utf-8", newline="\n")
+    # .NET écrit une marque d'ordre des octets en tête quand la console est en UTF-8.
+    sys.stdin.reconfigure(encoding="utf-8-sig", newline="\n")
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     corrector = Corrector(*sys.argv[1:3])
     corrector.line("Il a pas respecter le stop.")  # Le premier passage charge les règles.
     print("ready", flush=True)

@@ -1,5 +1,6 @@
 """python -I tests/correcteur_test.py <dossier contenant correcteur.py, Mots-base.txt et grammalecte>"""
 import os
+import subprocess
 import sys
 import tempfile
 
@@ -34,5 +35,8 @@ with tempfile.TemporaryDirectory() as d:
     bad = [(k, v, c.line(k)) for k, v in cases.items() if c.line(k) != v]
     long = "controler " * 12 + "etat"
     assert len(c.line(long)) <= 128
+    run = subprocess.run([sys.executable, "-I", os.path.join(sys.argv[1], "correcteur.py"), log, words],
+                         input="\ufeffil a pas respecter l'arrêt\n".encode(), stdout=subprocess.PIPE, timeout=60)
+    assert run.stdout.decode().split("\n") == ["ready", "il a pas respecté l'arrêt", ""], run.stdout
 assert not bad, bad
 print("OK correcteur :", len(cases), "phrases, noms, commandes privées et longueur")
