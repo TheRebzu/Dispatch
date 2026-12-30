@@ -96,7 +96,7 @@ partial class Radio
 
     static bool GoodPhrase(string text)
     {
-        if(text.StartsWith("/") && !channel.IsMatch(text))return false;
+        if(text.StartsWith("/") && !channel.IsMatch(text) || text.Contains(@"\n"))return false;
         string rest=slot.Replace(text,"");
         if(rest.Contains("[") || rest.Contains("]"))return false;
         try{return Clean(text)==text && SplitChat(text).Length>0;}

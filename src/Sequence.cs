@@ -29,13 +29,14 @@ partial class Radio
         return entry;
     }
 
+    // One line, one message, sent as written. Only a line that is too long is cut, and its channel repeated.
     static string[] SplitChat(string message)
     {
         if (message.Length > DraftLimit) throw new Exception("Le texte dépasse 2 048 caractères.");
         var parts = new List<string>();
-        string prefix = "";
         foreach (string line in message.Replace("\r","").Split('\n'))
         {
+            string prefix="";
             string text=line.Trim();
             if(text.Length==0)continue;
             if(text.Any(char.IsControl))throw new Exception("Caractère de contrôle interdit.");
@@ -44,8 +45,9 @@ partial class Radio
                 var match=channel.Match(text);
                 if(!match.Success)
                 {
-                    if(message.Trim()==text && text.Length<=MessageLimit)return new[]{text};
-                    throw new Exception("Commande non reconnue pour une séquence. Utilise une seule commande ou un canal RP.");
+                    if(text.Length>MessageLimit)throw new Exception("Une commande dépasse 128 caractères et ne peut pas être coupée.");
+                    parts.Add(text);
+                    continue;
                 }
                 prefix=match.Value.Trim()+" ";
                 text=text.Substring(match.Length).Trim();

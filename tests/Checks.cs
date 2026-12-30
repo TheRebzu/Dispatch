@@ -353,7 +353,28 @@ partial class Radio
                 var split=SplitChat(row.msg);
                 if(split.Length<2 || split.Any(x=>x.Length>128 || (row.msg.StartsWith("/m ") && !x.StartsWith("/m ")))) throw new Exception("Séquence");
             }
-            if (!SplitChat("/r Appel.\\nSuite.\\n/m Stop.".Replace("\\n",Environment.NewLine)).SequenceEqual(new[]{"/r Appel.","/r Suite.","/m Stop."}) || SplitChat(new string('a',128)).Length!=1) throw new Exception("Canal");
+            if (!SplitChat("/r Appel.\\nSuite.\\n/m Stop.".Replace("\\n",Environment.NewLine)).SequenceEqual(new[]{"/r Appel.","Suite.","/m Stop."}) || SplitChat(new string('a',128)).Length!=1) throw new Exception("Canal");
+            // Plusieurs commandes à la suite : tout part dans l'ordre, tel qu'écrit.
+            string chain="/me note la plaque.\r\n/v clock\r\n\r\nVous pouvez y aller.\r\n/r [unité] disponible.";
+            if(!SplitChat(chain).SequenceEqual(new[]{"/me note la plaque.","/v clock","Vous pouvez y aller.","/r [unité] disponible."}) ||
+               SplitChat("/r "+String.Join(" ",Enumerable.Repeat("appel",40))+"\n/v clock").Count(x=>x.StartsWith("/r "))!=2)throw new Exception("Suite de commandes");
+            foreach(string wrong in new[]{"/me a\n/v "+new string('a',130),"/me a\n/r /v clock"})
+            {
+                bool denied=false;
+                try{SplitChat(wrong);}catch(Exception){denied=true;}
+                if(!denied || DraftSize(wrong)!="à vérifier")throw new Exception("Suite refusée");
+            }
+            if(DraftSize(chain)!="4 messages" || DraftSize("/v clock")!="8/128" || DraftSize(" ")!="vide")throw new Exception("Taille du brouillon");
+            var chained=new Options();
+            chained.entries[0].text=chain;
+            if(Options.Parse(chained.Lines()).entries[0].text!=chain)throw new Exception("Suite enregistrée");
+            string whole=File.ReadAllText(Local("Phrases.txt"));
+            File.WriteAllText(Local("Phrases.txt"),whole.TrimEnd()+"\r\n-|Route|z77 suite|/me note la plaque.\\n/v clock\\n\r\n",new UTF8Encoding(true));
+            if(Read().Single(x=>x.id=="z77").msg!="/me note la plaque.\r\n/v clock")throw new Exception("Suite dans une phrase");
+            File.WriteAllText(Local("Phrases.txt"),whole,new UTF8Encoding(true));
+            // Une réponse d'IA ne peut pas cacher une commande du serveur derrière une action.
+            if(GoodPhrase("/me salue.\\n/v clock") || GoodPhrase("/v clock") || !GoodPhrase("/me salue."))throw new Exception("Suite venue d'une IA");
+            Console.WriteLine("OK plusieurs commandes à la suite, ordre, refus et enregistrement");
             Console.WriteLine("OK 158 binds, 14 scènes, 54 étapes, séquences et canaux");
             f.Navigate(2);
             f.sceneBox.SelectedIndex=1;

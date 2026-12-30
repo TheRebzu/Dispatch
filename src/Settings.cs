@@ -165,8 +165,9 @@ partial class Radio
                     actual.Text = !enabled.Checked ? "Raccourci désactivé" : new[] { opening.Text + " puis Ctrl + V", "Ctrl + V", "Presse-papiers", opening.Text + " puis Ctrl + V puis Entrée" }[result];
                     bool paired = alternate.Text.Trim().Length>0;
                     next.Text = !paired ? "" : nextB(current) ? "Prochain appui : B" : "Prochain appui : A";
-                    length.Text = "A  "+text.TextLength+"/2048     B  "+alternate.TextLength+"/2048     ·     "+
-                        (paired ? "Alternance A → B → A" : "Laisse B vide pour une action simple");
+                    bool chain = text.Text.Trim().Contains("\n") || alternate.Text.Trim().Contains("\n");
+                    length.Text = "A  "+DraftSize(text.Text)+"     B  "+DraftSize(alternate.Text)+"     ·     "+
+                        (chain && result<2 ? "Choisis l’action Envoyer pour tout envoyer à la suite" : "Une ligne = un message ou une commande");
                     undo.Enabled = removed.Count > 0;
                     tally.Text = "Raccourcis   ·   " + items.Count;
                     status.Text = list.Items.Count == 0 ? (items.Count == 0 ? "Clique sur + Simple ou + Double." : "Aucun résultat.") : "Recherche par touche ou par phrase";
@@ -341,7 +342,13 @@ partial class Radio
                     {
                         string template;
                         string value;
-                        try { value = Clean(a.text); }
+                        try
+                        {
+                            value = Clean(a.text);
+                            // Fields change the length : those texts are checked once filled, when they are sent.
+                            if(a.enabled && (a.action<0?mode.SelectedIndex:a.action)!=2)
+                                foreach(string t in new[]{value,Clean(a.alternate)})if(t!="" && !slot.IsMatch(t))SplitChat(t);
+                        }
                         catch { reveal(a); throw; }
                         if(value.Length==0){reveal(a);throw new Exception("Écris une phrase ou retire la ligne vide.");}
                         if(defaults.TryGetValue(a.id,out template) && template==value) value="";
@@ -465,6 +472,18 @@ partial class Radio
                     key.SelectedItem = "OEM 102";
                     if (collect().entries[0].key != "OEM 102") throw new Exception("Disposition clavier");
                     show(old);
+                    reveal(items[0]);
+                    action.SelectedIndex=4;
+                    text.Text="/v "+new string('a',130);
+                    bool blocked=false;
+                    try{collect();}catch(Exception){blocked=true;}
+                    text.Text="/v [nom] "+new string('a',130);
+                    collect();
+                    text.Text="/v "+new string('a',130);
+                    enabled.Checked=false;
+                    collect();
+                    if(!blocked)throw new Exception("Commande trop longue");
+                    show(old);
                     create(null);
                     text.Text="/r [unité] à [zone].";
                     var added=current;
@@ -500,6 +519,17 @@ partial class Radio
         {
             configuring = false;
         }
+    }
+
+    static string DraftSize(string text)
+    {
+        if(text.Trim()=="")return "vide";
+        try
+        {
+            int n=SplitChat(text).Length;
+            return n>1?Plural(n,"message"):text.Length+"/128";
+        }
+        catch(Exception){return "à vérifier";}
     }
 
     void UpdateButton()

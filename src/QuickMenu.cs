@@ -247,7 +247,7 @@ partial class Radio
         }
         if(current==null){lines[2]=quickGroups[quickGroup]==MineGroup?"  Aucune phrase à toi pour l’instant":quickGroups[quickGroup]==RecentGroup?"  Rien d’envoyé pour l’instant":"  Aucun favori";lines[9]=CanResume?"0   Reprendre la suite en pause, reste "+pending.Length:formNote!=""?formNote:quickGroups[quickGroup]==MineGroup?"Crée-les avec l’IA : icône Dispatch près de l’horloge, Mes phrases avec l’IA.":quickGroups[quickGroup]==RecentGroup?"Tes derniers messages s’affichent ici, prêts à repartir.":Advice(null);return lines;}
         string action=slot.IsMatch(current.msg) ? "Compléter" : NeedsPicker(current) ? "Choisir un passage" : ShortAction[ActionFor(current)];
-        if(ActionFor(current)==3 && !slot.IsMatch(current.msg) && current.msg.Length>MessageLimit)
+        if(ActionFor(current)==3 && !slot.IsMatch(current.msg) && (current.msg.Length>MessageLimit || current.msg.Contains("\n")))
             try{action="Envoyer "+SplitChat(current.msg).Length+" messages";}catch{action="Vérifier le texte";}
         lines[8]=Clip((autoRows.Contains(current)?"Rempli depuis le chat, I pour modifier   ·   ":"")+"Entrée   "+action+"   ·   "+(quickGroup==2?why:current.cat),88);
         lines[9]=Clip(formNote!=""?formNote:CanResume?"0   Reprendre la suite en pause, reste "+pending.Length:Advice(current),89);

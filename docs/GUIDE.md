@@ -185,9 +185,30 @@ Réglés par **Action par défaut**, ou touche par touche.
 
 **Ouvrir le chat** doit correspondre à la touche utilisée en jeu, `T` ou `F6`.
 
+### Plusieurs commandes à la suite
+
+Dans la fenêtre des raccourcis, écrire une ligne par message ou commande, avec `Entrée` entre les lignes, et mettre
+**Action du raccourci** sur **Envoyer** :
+
+~~~text
+/me note la plaque sur son carnet.
+/v clock
+Vous pouvez y aller, bonne route.
+/r [unité], contrôle terminé, disponible sur [zone].
+~~~
+
+- Un appui envoie tout, dans l'ordre. Chaque ligne part telle quelle : `/r` et `/me` sont à remettre sur chaque ligne.
+- Les commandes du serveur sont acceptées, 128 caractères au maximum.
+- S'il y a un champ à remplir, la fiche s'ouvre avant le premier envoi.
+- Si une commande ouvre une fenêtre du serveur, la suite se met en pause : la fermer, puis `Alt + L` et `0`.
+  Hors client 0.3.DL-R1, cette fenêtre n'est détectée qu'avec MoonLoader et SAMPFUNCS. Sinon, mettre cette commande en dernier.
+- Sur la touche double, A et B peuvent chacun contenir plusieurs lignes.
+
+`Maj + Entrée` fait la même chose dans l'éditeur. Dans `Phrases.txt`, écrire `\n` entre deux messages.
+
 ### Messages longs
 
-Un texte de plus de 128 caractères est découpé, et le `/r` ou le `/me` du début est répété.
+Une ligne de plus de 128 caractères est découpée, et le `/r` ou le `/me` du début est répété.
 
 - En mode envoi, les messages partent l'un après l'autre. **Intervalle des messages** règle l'attente, 1 seconde au minimum :
   l'augmenter si le serveur bloque le spam.
@@ -270,6 +291,7 @@ touche | catégorie | code et mots-clés | phrase
 - Catégorie : `Mes phrases · Radio` range la phrase dans **Mes phrases**.
 - Champs : `[unité]` `[zone]` `[lieu]` `[plaque]` `[véhicule]` `[direction]` `[nombre]` `[motif]` `[nom]` `[grade]`
   `[matricule]` `[collègue]`. Un autre mot entre crochets devient un champ à remplir. `[NOM]` écrit le nom en majuscules.
+- Plusieurs messages : `\n` entre chacun, par exemple `/me note la plaque.\n/v clock`.
 - Interdits dans la phrase : `~`, `|`, `{`, `}`.
 
 Enregistrer le fichier suffit : il est relu à la prochaine ouverture du menu.

@@ -36,6 +36,7 @@ partial class Radio
             if (f.Length != 4 || (f[0] != "-" && !Regex.IsMatch(f[0], @"^[1-9][0-9]*$")) || f[3].Length == 0 || f[3].Length > DraftLimit || f[3].Any(char.IsControl) || (f[0] != "-" && list.Any(r => r.key == f[0])))
                 throw new Exception("Ligne " + n + " invalide ou raccourci en double. Vérifie Phrases.txt.");
             if(f[3].StartsWith("/r "))f[3]=Regex.Replace(f[3],@"\bCentral\b","Supervision");
+            f[3]=f[3].Replace(@"\n",Environment.NewLine).Trim();
             list.Add(new Row { id = f[0] != "-" ? f[0] : Regex.IsMatch(f[2], @"^[a-z]\d\d\b") ? f[2].Substring(0, 3) : "x" + n, key = f[0], cat = f[1], template = f[3], msg = Fill(f[3], vars), search = norm(line) });
         }
 

@@ -80,6 +80,9 @@ Le pavé ouvre une scène sans rien envoyer. Verr. num. doit être actif.
 Dans la fenêtre Raccourcis, + Simple ajoute un raccourci. + Double met deux phrases sur la même touche,
 l’une après l’autre : sortir puis ranger, poser puis retirer.
 
+Plusieurs commandes sur une touche : une ligne par commande, action Envoyer. Elles partent dans l’ordre,
+telles qu’écrites. Dans Phrases.txt, écris \n entre deux messages.
+
 Un texte long est coupé en messages de 128 caractères. Échap met la suite en pause.
 Alt + L puis 0 envoie le reste, pendant 10 minutes. Règle l’intervalle selon ton serveur.
 
